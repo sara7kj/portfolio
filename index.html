@@ -406,7 +406,7 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
 .hero .wrap{animation:hero-enter .65s ease both}@keyframes hero-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .project,.cert-card{transition:box-shadow .25s,border-color .25s,transform .25s}.project:hover,.cert-card:hover{border-color:var(--accent);box-shadow:0 12px 36px rgba(69,53,193,.10)}
 @media(prefers-reduced-motion:reduce){.hero .wrap{animation:none}}
-</style><link rel="stylesheet" href="portfolio.css">
+</style><link rel="stylesheet" href="portfolio.css?v=motion">
 <script defer src="portfolio.js"></script>
 </head>
 <body>
@@ -428,7 +428,12 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
 
 <main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title">
-
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbit orbit-outer"><span></span></div>
+    <div class="orbit orbit-middle"><span></span></div>
+    <div class="orbit orbit-inner"><span></span></div>
+    <div class="orbit-core"></div>
+  </div>
   <div class="wrap">
     <span class="eyebrow">Riyadh, Saudi Arabia · AI Specialist</span>
     <h1 id="hero-title" class="hero-name">Sara Aljaddou<span class="ar" lang="ar" dir="rtl">ساره الجدوع</span></h1>
@@ -463,10 +468,15 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
 <section id="projects">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-label">Projects</span>
       <h2>Selected work</h2>
-      <p>Every project here is a pipeline: something goes in, something happens to it, something useful comes out.</p>
     </div>
+
+    <nav class="project-index" aria-label="Jump to a project">
+      <a href="#nexa"><strong>NEXA</strong><span>Arabic–English enterprise search and approval workflows</span></a>
+      <a href="#presensee"><strong>PresenSee</strong><span>Mobile attendance with face and location verification</span></a>
+      <a href="#psau-assistant"><strong>PSAU Student Assistant</strong><span>Bilingual answers grounded in 80 university documents</span></a>
+      <a href="#iec-platform"><strong>Innovation &amp; Entrepreneurship Club</strong><span>Live platform for event and workshop registration</span></a>
+    </nav>
 
     <!-- ===================== NEXA ===================== -->
     <div class="project featured" id="nexa">
@@ -536,7 +546,7 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
     </div>
 
     <!-- ===================== PresenSee ===================== -->
-    <div class="project featured">
+    <div class="project featured" id="presensee">
       <span class="featured-badge">★ Featured · Graduation Project</span>
       <div class="project-top">
         <h3 class="project-title">PresenSee — Smart Attendance Tracking System</h3>
@@ -610,7 +620,7 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
     </div>
 
     <!-- ===================== PSAU Chatbot ===================== -->
-    <div class="project">
+    <div class="project" id="psau-assistant">
       <div class="project-top">
         <h3 class="project-title">Bilingual RAG Chatbot — PSAU Student Assistant</h3>
         <span class="project-period mono">2026</span>
@@ -651,7 +661,7 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
     </div>
 
     <!-- ===================== IEC Platform ===================== -->
-    <div class="project">
+    <div class="project" id="iec-platform">
       <div class="project-top">
         <h3 class="project-title">Innovation &amp; Entrepreneurship Club Platform</h3>
         <span class="project-period mono">King Saud University · 2025–Present</span>
