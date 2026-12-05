@@ -15,7 +15,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg: #F1F3F6;
@@ -43,7 +43,7 @@
     -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
-  h1,h2,h3{font-family:'Instrument Serif', serif; font-weight:600; letter-spacing:-0.01em;}
+  h1,h2,h3{font-family:'Inter', sans-serif; font-weight:600; letter-spacing:normal;}
   a{color:inherit; text-decoration:none;}
   .mono{font-family:'JetBrains Mono', monospace;}
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
@@ -57,7 +57,7 @@
     border-bottom:1px solid var(--line);
   }
   header .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
-  .brand{font-family:'Instrument Serif', serif; font-weight:600; font-size:1.05rem;}
+  .brand{font-family:'Inter', sans-serif; font-weight:600; font-size:1.05rem;}
   .brand span{color:var(--accent);}
   nav ul{list-style:none; display:flex; gap:28px;}
   nav a{font-size:0.85rem; color:var(--ink-soft); font-weight:500; transition:color .2s;}
@@ -139,7 +139,7 @@
   .about-body p{color:var(--ink-soft); font-size:1.05rem; margin-bottom:18px;}
   .about-body p strong{color:var(--ink);}
   .stat-list{display:flex; flex-direction:column; gap:22px; border-left:2px solid var(--accent-soft); padding-left:24px;}
-  .stat .num{font-family:'Instrument Serif',serif; font-size:1.8rem; color:var(--accent); line-height:1.2;}
+  .stat .num{font-family:'Inter',sans-serif; font-size:1.8rem; color:var(--accent); line-height:1.2;}
   .stat .label{font-size:0.85rem; color:var(--ink-faint); margin-top:2px;}
 
   .project{
@@ -334,7 +334,7 @@
   }
   .timeline-item.win::before{border-color:var(--coral);}
   .timeline-head{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;}
-  .timeline-role{font-family:'Instrument Serif',serif; font-size:1.15rem; font-weight:600; color:var(--ink);}
+  .timeline-role{font-family:'Inter',sans-serif; font-size:1.15rem; font-weight:600; color:var(--ink);}
   .timeline-org{color:var(--accent); font-weight:600;}
   .timeline-date{font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--ink-faint); white-space:nowrap;}
   .timeline-desc{color:var(--ink-soft); font-size:0.96rem; margin-top:6px;}
@@ -405,7 +405,6 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
 .theme-toggle{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:.8rem;white-space:nowrap}
 .hero .wrap{animation:hero-enter .65s ease both}@keyframes hero-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .project,.cert-card{transition:box-shadow .25s,border-color .25s,transform .25s}.project:hover,.cert-card:hover{border-color:var(--accent);box-shadow:0 12px 36px rgba(69,53,193,.10)}
-.quick-results{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 0}.quick-results a{display:grid;gap:3px;padding:14px 20px;border:1px solid var(--line);background:var(--panel);border-radius:14px}.quick-results strong{font-family:'Instrument Serif',serif;font-size:1.6rem;color:var(--accent)}.quick-results small{color:var(--ink-soft)}
 @media(prefers-reduced-motion:reduce){.hero .wrap{animation:none}}
 </style><link rel="stylesheet" href="portfolio.css">
 <script defer src="portfolio.js"></script>
@@ -431,7 +430,6 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
 <section class="hero" aria-labelledby="hero-title">
 
   <div class="wrap">
-    <div class="hero-content">
     <span class="eyebrow">Riyadh, Saudi Arabia · AI Specialist</span>
     <h1 id="hero-title" class="hero-name">Sara Aljaddou<span class="ar" lang="ar" dir="rtl">ساره الجدوع</span></h1>
     <p class="hero-tag">AI Specialist and Computer Science graduate building systems that <strong>see, understand, and answer</strong> — a facial-recognition attendance platform in production, and bilingual Arabic/English retrieval measured in both directions.</p>
@@ -440,12 +438,6 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
       <a href="Sara_Aljaddou_CV.pdf" class="btn btn-ghost" download>Download CV</a>
       <a href="#contact" class="btn btn-ghost">Get in touch</a>
     </div>
-    <div class="quick-results"><a href="#nexa"><strong>92%</strong><small>NEXA Recall@1 · 24 questions</small></a><a href="#nexa"><strong>71</strong><small>NEXA tests</small></a><a href="#certifications"><strong>7</strong><small>Courses &amp; credentials</small></a></div>
-    </div>
-    <a class="hero-feature" href="#nexa">
-      <div class="hero-feature-image"><img src="images/demo.png" alt=""></div>
-      <div class="hero-feature-caption"><span><strong>NEXA</strong><small>Bilingual enterprise search</small></span><span aria-hidden="true">↗</span></div>
-    </a>
   </div>
 </section>
 
