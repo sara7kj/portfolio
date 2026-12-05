@@ -399,7 +399,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234535C1'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' fill='white' font-family='serif'%3ESA%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sara Aljaddou","jobTitle":"AI Specialist","url":"https://sara7kj.github.io/portfolio/","sameAs":["https://github.com/sara7kj","https://www.linkedin.com/in/saraaljaddou"]}</script>
 <style>section[id]{scroll-margin-top:90px}.hero-name .ar{text-align:left} @media(max-width:760px){header .wrap{height:auto;min-height:64px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;gap:8px}header nav{display:block;width:100%;overflow-x:auto}header nav ul{display:flex;gap:16px;white-space:nowrap}section[id]{scroll-margin-top:120px}} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.project{opacity:1!important;transform:none!important}}</style>
-</head>
+<style>
+html[data-theme="dark"]{--bg:#11121a;--bg-alt:#191b27;--panel:#202230;--ink:#f1f2fa;--ink-soft:#bdc1d1;--ink-faint:#a2a7bb;--accent:#b3a7ff;--accent-soft:#30294c;--line:#383b4c;--teal:#5ee0cc;color-scheme:dark}
+html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="dark"] .btn-primary{background:#b3a7ff;color:#171324}html[data-theme="dark"] .contact{background:#25213b}
+.theme-toggle{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:.8rem;white-space:nowrap}
+.hero .wrap{animation:hero-enter .65s ease both}@keyframes hero-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.project,.cert-card{transition:box-shadow .25s,border-color .25s,transform .25s}.project:hover,.cert-card:hover{border-color:var(--accent);box-shadow:0 12px 36px rgba(69,53,193,.10)}
+.quick-results{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 0}.quick-results a{display:grid;gap:3px;padding:14px 20px;border:1px solid var(--line);background:var(--panel);border-radius:14px}.quick-results strong{font-family:Fraunces,serif;font-size:1.6rem;color:var(--accent)}.quick-results small{color:var(--ink-soft)}
+@media(prefers-reduced-motion:reduce){.hero .wrap{animation:none}}
+</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script></head>
 <body>
 
 <header>
@@ -413,7 +421,7 @@
         <li><a href="#skills">Skills</a></li>
         <li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li>
       </ul>
-    </nav>
+    </nav><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">Theme</button>
   </div>
 </header>
 
@@ -427,7 +435,7 @@
       <a href="#projects" class="btn btn-primary">View projects</a>
       <a href="Sara_Aljaddou_CV.pdf" class="btn btn-ghost" download>Download CV</a>
       <a href="#contact" class="btn btn-ghost">Get in touch</a>
-    </div>
+    </div><div class="quick-results"><a href="#projects"><strong>92%</strong><small>NEXA Recall@1 · 24 questions</small></a><a href="#projects"><strong>71</strong><small>NEXA tests</small></a><a href="#certifications"><strong>7</strong><small>Courses &amp; credentials</small></a></div>
   </div>
 </section>
 
@@ -848,5 +856,5 @@
   })();
 </script>
 
-</body>
+<script>(()=>{const b=document.getElementById('themeToggle');const root=document.documentElement;function sync(){const dark=root.dataset.theme==='dark';b.textContent=dark?'☀ Light':'☾ Dark';b.setAttribute('aria-pressed',String(dark))}sync();b.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('portfolio-theme',root.dataset.theme)}catch(e){}sync()})})();</script></body>
 </html>
