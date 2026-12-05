@@ -182,6 +182,7 @@ html[data-theme="dark"] .stage.output .k, html[data-theme="dark"] .medal { color
 }
 @media (max-width: 560px) {
   .project-index { grid-template-columns: 1fr; }
+  .project-period { white-space: normal; overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) {
   .project-index a:is(:hover, :focus-visible) { transform: none; }
