@@ -406,8 +406,8 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
 .hero .wrap{animation:hero-enter .65s ease both}@keyframes hero-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .project,.cert-card{transition:box-shadow .25s,border-color .25s,transform .25s}.project:hover,.cert-card:hover{border-color:var(--accent);box-shadow:0 12px 36px rgba(69,53,193,.10)}
 @media(prefers-reduced-motion:reduce){.hero .wrap{animation:none}}
-</style><link rel="stylesheet" href="portfolio.css?v=motion">
-<script defer src="portfolio.js"></script>
+</style><link rel="stylesheet" href="portfolio.css?v=tools">
+<script defer src="portfolio.js?v=tools"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -416,8 +416,8 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
     <div class="brand">Sara<span>.</span>Aljaddou</div>
     <nav aria-label="Main navigation">
       <ul>
-        <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li>
@@ -428,39 +428,14 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
 
 <main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-art" aria-hidden="true">
-    <div class="orbit orbit-outer"><span></span></div>
-    <div class="orbit orbit-middle"><span></span></div>
-    <div class="orbit orbit-inner"><span></span></div>
-    <div class="orbit-core"></div>
-  </div>
   <div class="wrap">
     <span class="eyebrow">Riyadh, Saudi Arabia · AI Specialist</span>
     <h1 id="hero-title" class="hero-name">Sara Aljaddou<span class="ar" lang="ar" dir="rtl">ساره الجدوع</span></h1>
-    <p class="hero-tag">AI Specialist and Computer Science graduate building systems that <strong>see, understand, and answer</strong> — a facial-recognition attendance platform in production, and bilingual Arabic/English retrieval measured in both directions.</p>
+    <p class="hero-tag">I build <strong>Arabic–English AI search</strong> and <strong>software with working demos</strong>, from document retrieval to face-and-location attendance.</p>
     <div class="hero-ctas">
       <a href="#projects" class="btn btn-primary">View projects</a>
       <a href="Sara_Aljaddou_CV.pdf" class="btn btn-ghost" download>Download CV</a>
       <a href="#contact" class="btn btn-ghost">Get in touch</a>
-    </div>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="wrap">
-    <div class="about-grid">
-      <div class="about-body">
-        <span class="section-label">About</span>
-        <h2 style="margin-bottom:20px;">I build systems that answer in the language you asked in.</h2>
-        <p>I'm a <strong>Computer Science graduate (2026)</strong> from Prince Sattam bin Abdulaziz University. My work sits where retrieval, language models, and real product constraints meet — particularly Arabic-language systems, where the tooling is still thin.</p>
-        <p>Most of what I build ends up looking like a pipeline: something comes in, gets processed by a model or a service, and comes out as a decision, an answer, or a dashboard someone acts on. The projects below are laid out that way because that's how they were built.</p>
-        <p>Alongside my degree, I interned with TAHAKOM's EPMO, led technical development on a student innovation club platform now live in production, and placed 4th at Sattamathon.</p>
-      </div>
-      <div class="stat-list">
-        <div class="stat"><div class="num">4</div><div class="label">Systems shipped end to end, from retrieval pipelines to production dashboards</div></div>
-        <div class="stat"><div class="num">AR + EN</div><div class="label">Bilingual retrieval, measured in both directions rather than assumed</div></div>
-        <div class="stat"><div class="num">2026</div><div class="label">B.Sc. Computer Science, Prince Sattam bin Abdulaziz University</div></div>
-      </div>
     </div>
   </div>
 </section>
@@ -472,10 +447,10 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
     </div>
 
     <nav class="project-index" aria-label="Jump to a project">
-      <a href="#nexa"><strong>NEXA</strong><span>Arabic–English enterprise search and approval workflows</span></a>
-      <a href="#presensee"><strong>PresenSee</strong><span>Mobile attendance with face and location verification</span></a>
-      <a href="#psau-assistant"><strong>PSAU Student Assistant</strong><span>Bilingual answers grounded in 80 university documents</span></a>
-      <a href="#iec-platform"><strong>Innovation &amp; Entrepreneurship Club</strong><span>Live platform for event and workshop registration</span></a>
+      <a href="#nexa"><strong>NEXA</strong><span>Arabic–English search with human approval for sensitive actions</span><small>Independent build · Recall@1: 0.38 → 0.92</small></a>
+      <a href="#presensee"><strong>PresenSee</strong><span>Face and location verification for trainee attendance</span><small>Graduation project · Flutter · Live demo</small></a>
+      <a href="#psau-assistant"><strong>PSAU Student Assistant</strong><span>Bilingual university policy assistant</span><small>Retrieval contributor · 80 source documents</small></a>
+      <a href="#iec-platform"><strong>Innovation &amp; Entrepreneurship Club</strong><span>Mobile-first event and workshop registration</span><small>Technical lead · Live platform</small></a>
     </nav>
 
     <!-- ===================== NEXA ===================== -->
@@ -486,7 +461,7 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
         <span class="project-period mono">2026</span>
       </div>
 
-      <p class="project-desc">An employee asks a question in Arabic and gets the answer out of an English policy document. A manager asks to change a project's status, and the system refuses to run it until a director approves. NEXA is built on one rule: a prompt is a request, code is a guarantee. Permissions are checked in the tool execution layer, identity comes only from a validated token, and no sensitive action executes without a persisted human approval — regardless of what any prompt, retrieved document, or model output says.</p>
+      <p class="project-desc">I built and evaluated Arabic–English policy search and implemented an approval workflow for sensitive actions. Reranking raised Recall@1 from 0.38 to 0.92 on the evaluation below. The tool layer verifies identity and permissions before executing a request. The built components are covered by 71 tests, and the LangGraph orchestrator is in development.</p>
 
       <div class="pipeline">
         <div class="stage input"><span class="k">Input</span><span class="v">A question in Arabic or English, or a request to change project state</span></div>
@@ -685,6 +660,25 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
   </div>
 </section>
 
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-body">
+        <span class="section-label">About</span>
+        <h2 style="margin-bottom:20px;">I build systems that answer in the language you asked in.</h2>
+        <p>I'm a <strong>Computer Science graduate (2026)</strong> from Prince Sattam bin Abdulaziz University. My work sits where retrieval, language models, and real product constraints meet — particularly Arabic-language systems, where the tooling is still thin.</p>
+        <p>Most of what I build ends up looking like a pipeline: something comes in, gets processed by a model or a service, and comes out as a decision, an answer, or a dashboard someone acts on. The projects below are laid out that way because that's how they were built.</p>
+        <p>Alongside my degree, I interned with TAHAKOM's EPMO, led technical development on a student innovation club platform now live in production, and placed 4th at Sattamathon.</p>
+      </div>
+      <div class="stat-list">
+        <div class="stat"><div class="num">4</div><div class="label">Selected projects across AI retrieval and software development</div></div>
+        <div class="stat"><div class="num">AR + EN</div><div class="label">Bilingual retrieval, measured in both directions rather than assumed</div></div>
+        <div class="stat"><div class="num">2026</div><div class="label">B.Sc. Computer Science, Prince Sattam bin Abdulaziz University</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="experience" class="about">
   <div class="wrap">
     <div class="section-head">
@@ -729,6 +723,7 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
     <div class="section-head">
       <span class="section-label">Skills</span>
       <h2>What I work with</h2>
+      <button class="skills-motion-toggle" type="button" hidden>Pause tools animation</button>
     </div>
 
     <div class="marquee" aria-label="Languages and core tools">

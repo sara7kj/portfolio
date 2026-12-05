@@ -41,3 +41,32 @@ if (typeof preview.showModal === 'function') {
     });
   }
 }
+
+
+const skills = document.getElementById('skills');
+const motionToggle = skills.querySelector('.skills-motion-toggle');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let skillsPaused = false;
+
+for (const track of skills.querySelectorAll('.marquee-track')) {
+  const group = document.createElement('div');
+  group.className = 'marquee-group';
+  group.append(...track.children);
+  const duplicate = group.cloneNode(true);
+  duplicate.setAttribute('aria-hidden', 'true');
+  track.append(group, duplicate);
+}
+
+function updateSkillsMotion() {
+  motionToggle.hidden = reducedMotion.matches;
+  skills.classList.toggle('skills-motion-ready', !reducedMotion.matches);
+  skills.classList.toggle('skills-motion-paused', skillsPaused);
+  motionToggle.textContent = skillsPaused ? 'Resume tools animation' : 'Pause tools animation';
+}
+
+motionToggle.addEventListener('click', () => {
+  skillsPaused = !skillsPaused;
+  updateSkillsMotion();
+});
+reducedMotion.addEventListener('change', updateSkillsMotion);
+updateSkillsMotion();
