@@ -15,7 +15,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg: #F1F3F6;
@@ -43,7 +43,7 @@
     -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
-  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em;}
+  h1,h2,h3{font-family:'Instrument Serif', serif; font-weight:600; letter-spacing:-0.01em;}
   a{color:inherit; text-decoration:none;}
   .mono{font-family:'JetBrains Mono', monospace;}
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
@@ -57,7 +57,7 @@
     border-bottom:1px solid var(--line);
   }
   header .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
-  .brand{font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem;}
+  .brand{font-family:'Instrument Serif', serif; font-weight:600; font-size:1.05rem;}
   .brand span{color:var(--accent);}
   nav ul{list-style:none; display:flex; gap:28px;}
   nav a{font-size:0.85rem; color:var(--ink-soft); font-weight:500; transition:color .2s;}
@@ -139,7 +139,7 @@
   .about-body p{color:var(--ink-soft); font-size:1.05rem; margin-bottom:18px;}
   .about-body p strong{color:var(--ink);}
   .stat-list{display:flex; flex-direction:column; gap:22px; border-left:2px solid var(--accent-soft); padding-left:24px;}
-  .stat .num{font-family:'Fraunces',serif; font-size:1.8rem; color:var(--accent); line-height:1.2;}
+  .stat .num{font-family:'Instrument Serif',serif; font-size:1.8rem; color:var(--accent); line-height:1.2;}
   .stat .label{font-size:0.85rem; color:var(--ink-faint); margin-top:2px;}
 
   .project{
@@ -334,7 +334,7 @@
   }
   .timeline-item.win::before{border-color:var(--coral);}
   .timeline-head{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;}
-  .timeline-role{font-family:'Fraunces',serif; font-size:1.15rem; font-weight:600; color:var(--ink);}
+  .timeline-role{font-family:'Instrument Serif',serif; font-size:1.15rem; font-weight:600; color:var(--ink);}
   .timeline-org{color:var(--accent); font-weight:600;}
   .timeline-date{font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--ink-faint); white-space:nowrap;}
   .timeline-desc{color:var(--ink-soft); font-size:0.96rem; margin-top:6px;}
@@ -405,15 +405,17 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
 .theme-toggle{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:.8rem;white-space:nowrap}
 .hero .wrap{animation:hero-enter .65s ease both}@keyframes hero-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .project,.cert-card{transition:box-shadow .25s,border-color .25s,transform .25s}.project:hover,.cert-card:hover{border-color:var(--accent);box-shadow:0 12px 36px rgba(69,53,193,.10)}
-.quick-results{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 0}.quick-results a{display:grid;gap:3px;padding:14px 20px;border:1px solid var(--line);background:var(--panel);border-radius:14px}.quick-results strong{font-family:Fraunces,serif;font-size:1.6rem;color:var(--accent)}.quick-results small{color:var(--ink-soft)}
+.quick-results{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 0}.quick-results a{display:grid;gap:3px;padding:14px 20px;border:1px solid var(--line);background:var(--panel);border-radius:14px}.quick-results strong{font-family:'Instrument Serif',serif;font-size:1.6rem;color:var(--accent)}.quick-results small{color:var(--ink-soft)}
 @media(prefers-reduced-motion:reduce){.hero .wrap{animation:none}}
-</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script></head>
+</style><link rel="stylesheet" href="portfolio.css">
+<script defer src="portfolio.js"></script>
+</head>
 <body>
-
+<a class="skip-link" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
     <div class="brand">Sara<span>.</span>Aljaddou</div>
-    <nav>
+    <nav aria-label="Main navigation">
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -421,21 +423,29 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
         <li><a href="#skills">Skills</a></li>
         <li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li>
       </ul>
-    </nav><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">Theme</button>
+    </nav><button class="theme-toggle" id="themeToggle" type="button" hidden aria-label="Dark mode" aria-pressed="false">Dark mode</button>
   </div>
 </header>
 
-<section class="hero">
-  <div class="node-field" id="nodeField"><svg id="nodeSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="hero-title">
+
   <div class="wrap">
+    <div class="hero-content">
     <span class="eyebrow">Riyadh, Saudi Arabia · AI Specialist</span>
-    <h1 class="hero-name">Sara Aljaddou<span class="ar" lang="ar">ساره الجدوع</span></h1>
+    <h1 id="hero-title" class="hero-name">Sara Aljaddou<span class="ar" lang="ar" dir="rtl">ساره الجدوع</span></h1>
     <p class="hero-tag">AI Specialist and Computer Science graduate building systems that <strong>see, understand, and answer</strong> — a facial-recognition attendance platform in production, and bilingual Arabic/English retrieval measured in both directions.</p>
     <div class="hero-ctas">
       <a href="#projects" class="btn btn-primary">View projects</a>
       <a href="Sara_Aljaddou_CV.pdf" class="btn btn-ghost" download>Download CV</a>
       <a href="#contact" class="btn btn-ghost">Get in touch</a>
-    </div><div class="quick-results"><a href="#projects"><strong>92%</strong><small>NEXA Recall@1 · 24 questions</small></a><a href="#projects"><strong>71</strong><small>NEXA tests</small></a><a href="#certifications"><strong>7</strong><small>Courses &amp; credentials</small></a></div>
+    </div>
+    <div class="quick-results"><a href="#nexa"><strong>92%</strong><small>NEXA Recall@1 · 24 questions</small></a><a href="#nexa"><strong>71</strong><small>NEXA tests</small></a><a href="#certifications"><strong>7</strong><small>Courses &amp; credentials</small></a></div>
+    </div>
+    <a class="hero-feature" href="#nexa">
+      <div class="hero-feature-image"><img src="images/demo.png" alt=""></div>
+      <div class="hero-feature-caption"><span><strong>NEXA</strong><small>Bilingual enterprise search</small></span><span aria-hidden="true">↗</span></div>
+    </a>
   </div>
 </section>
 
@@ -443,7 +453,7 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
   <div class="wrap">
     <div class="about-grid">
       <div class="about-body">
-        <span class="section-label">01 · About</span>
+        <span class="section-label">About</span>
         <h2 style="margin-bottom:20px;">I build systems that answer in the language you asked in.</h2>
         <p>I'm a <strong>Computer Science graduate (2026)</strong> from Prince Sattam bin Abdulaziz University. My work sits where retrieval, language models, and real product constraints meet — particularly Arabic-language systems, where the tooling is still thin.</p>
         <p>Most of what I build ends up looking like a pipeline: something comes in, gets processed by a model or a service, and comes out as a decision, an answer, or a dashboard someone acts on. The projects below are laid out that way because that's how they were built.</p>
@@ -461,13 +471,13 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
 <section id="projects">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-label">02 · Projects</span>
+      <span class="section-label">Projects</span>
       <h2>Selected work</h2>
       <p>Every project here is a pipeline: something goes in, something happens to it, something useful comes out.</p>
     </div>
 
     <!-- ===================== NEXA ===================== -->
-    <div class="project featured">
+    <div class="project featured" id="nexa">
       <span class="featured-badge">★ Featured · Independent build</span>
       <div class="project-top">
         <h3 class="project-title">NEXA — Bilingual Enterprise Operations Agent</h3>
@@ -676,7 +686,7 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
 <section id="experience" class="about">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-label">03 · Experience &amp; Achievements</span>
+      <span class="section-label">Experience &amp; Achievements</span>
       <h2>Where I've been</h2>
     </div>
     <div class="timeline"><div class="timeline-item"><div class="timeline-head"><div><span class="timeline-role">AI Specialist</span></div><span class="timeline-date">Oct 2026 – Present</span></div></div>
@@ -715,7 +725,7 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
 <section id="skills">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-label">04 · Skills</span>
+      <span class="section-label">Skills</span>
       <h2>What I work with</h2>
     </div>
 
@@ -729,35 +739,19 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
         <div class="skill-chip"><img src="https://cdn.simpleicons.org/flutter" alt=""><span>Flutter</span></div>
         <div class="skill-chip"><img src="https://cdn.simpleicons.org/mysql" alt=""><span>SQL</span></div>
         <div class="skill-chip"><img src="https://cdn.simpleicons.org/git" alt=""><span>Git</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/python" alt=""><span>Python</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/openjdk" alt=""><span>Java</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/javascript" alt=""><span>JavaScript</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/cplusplus" alt=""><span>C++</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/dart" alt=""><span>Dart</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/flutter" alt=""><span>Flutter</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/mysql" alt=""><span>SQL</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/git" alt=""><span>Git</span></div>
       </div>
     </div>
 
     <div class="marquee marquee-reverse" aria-label="AI, backend and data tools">
       <div class="marquee-track">
         <div class="skill-chip"><img src="https://cdn.simpleicons.org/huggingface" alt=""><span>Embeddings &amp; Rerankers</span></div>
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/openai" alt=""><span>LLMs &amp; RAG</span></div>
+        <div class="skill-chip"><span>LLMs &amp; RAG</span></div>
         <div class="skill-chip"><img src="https://cdn.simpleicons.org/fastapi" alt=""><span>FastAPI</span></div>
         <div class="skill-chip"><img src="https://cdn.simpleicons.org/postgresql" alt=""><span>PostgreSQL</span></div>
         <div class="skill-chip"><img src="https://cdn.simpleicons.org/firebase" alt=""><span>Firebase</span></div>
         <div class="skill-chip"><img src="https://cdn.simpleicons.org/streamlit" alt=""><span>Streamlit</span></div>
         <div class="skill-chip"><img src="https://cdn.simpleicons.org/pytest" alt=""><span>Pytest</span></div>
         <div class="skill-chip"><img src="https://cdn.simpleicons.org/raspberrypi" alt=""><span>Embedded Systems</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/huggingface" alt=""><span>Embeddings &amp; Rerankers</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/openai" alt=""><span>LLMs &amp; RAG</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/fastapi" alt=""><span>FastAPI</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/postgresql" alt=""><span>PostgreSQL</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/firebase" alt=""><span>Firebase</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/streamlit" alt=""><span>Streamlit</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/pytest" alt=""><span>Pytest</span></div>
-        <div class="skill-chip" aria-hidden="true"><img src="https://cdn.simpleicons.org/raspberrypi" alt=""><span>Embedded Systems</span></div>
       </div>
     </div>
   </div>
@@ -766,10 +760,10 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
 <section id="certifications">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-label">05 · Certifications</span>
+      <span class="section-label">Certifications</span>
       <h2>Professional development</h2>
     </div>
-    <div class="cert-list"><div class="cert-card"><div><h3>Fundamentals of Accelerated Computing with CUDA Python</h3><p>NVIDIA — Certificate of Competency · September 2026</p></div><span class="cert-year">2026</span></div><div class="cert-card"><div><h3>Getting Started with Accelerated Computing in Modern CUDA C++</h3><p>NVIDIA — September 2026</p></div><span class="cert-year">2026</span></div><div class="cert-card"><div><h3>Introduction to Deploying RAG Pipelines for Production at Scale</h3><p>NVIDIA — October 2026</p></div><span class="cert-year">2026</span></div><div class="cert-card"><div><h3>Modern Data Engineering for AI Systems</h3><p>SDAIA — Certificate of Achievement · October 2026</p></div><span class="cert-year">2026</span></div><div class="cert-card"><div><h3>Space Software Design &amp; Development</h3><p>Saudi Space Agency — Space Academy — Certificate of Successful Completion · October 2026</p></div><span class="cert-year">2026</span></div>
+    <div class="cert-list"><div class="cert-card"><div><h3>Fundamentals of Accelerated Computing with CUDA Python</h3><p>NVIDIA — Certificate of Competency · September 2026</p><a class="credential-link" href="certificates/nvidia-cuda-python.pdf" aria-label="View certificate: NVIDIA CUDA Python (PDF)">View certificate <span aria-hidden="true">↗</span></a></div><span class="cert-year">2026</span></div><div class="cert-card"><div><h3>Getting Started with Accelerated Computing in Modern CUDA C++</h3><p>NVIDIA — September 2026</p></div><span class="cert-year">2026</span></div><div class="cert-card"><div><h3>Introduction to Deploying RAG Pipelines for Production at Scale</h3><p>NVIDIA — October 2026</p></div><span class="cert-year">2026</span></div><div class="cert-card"><div><h3>Modern Data Engineering for AI Systems</h3><p>SDAIA — Certificate of Achievement · October 2026</p><a class="credential-link" href="certificates/sdaia-data-engineering.pdf" aria-label="View certificate: SDAIA Data Engineering (PDF)">View certificate <span aria-hidden="true">↗</span></a></div><span class="cert-year">2026</span></div><div class="cert-card"><div><h3>Space Software Design &amp; Development</h3><p>Saudi Space Agency — Space Academy — Certificate of Successful Completion · October 2026</p><a class="credential-link" href="certificates/saudi-space-agency.pdf" aria-label="View certificate: Saudi Space Agency (PDF)">View certificate <span aria-hidden="true">↗</span></a></div><span class="cert-year">2026</span></div>
       <div class="cert-card">
         <div>
           <h3>AWS AI Practitioner Program</h3>
@@ -791,16 +785,16 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
 <section id="contact">
   <div class="contact">
     <div class="wrap">
-      <span class="section-label" style="color:rgba(255,255,255,0.6);">06 · Contact</span>
+      <span class="section-label">Contact</span>
       <h2>Let’s connect.</h2>
       <p>Interested in AI, software development and meaningful digital solutions. Email is the fastest way to reach me.</p>
 
       <form class="contact-form" action="https://formspree.io/f/mzdnrelw" method="POST">
         <div class="form-row">
-          <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
-          <input type="email" name="email" placeholder="Your email" aria-label="Your email" required>
+          <div><label for="contact-name">Your name</label><input id="contact-name" type="text" name="name" autocomplete="name" required></div>
+          <div><label for="contact-email">Your email</label><input id="contact-email" type="email" name="email" autocomplete="email" required></div>
         </div>
-        <textarea name="message" placeholder="Your message" aria-label="Your message" rows="5" required></textarea>
+        <label for="contact-message">Your message</label><textarea id="contact-message" name="message" rows="5" required></textarea>
         <button type="submit" class="form-btn">Send message →</button>
       </form>
 
@@ -814,47 +808,14 @@ html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="da
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">© 2026 Sara Aljaddou. Built with care.</div>
 </footer>
 
-<script>
-  const projects = document.querySelectorAll('.project');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); } });
-  }, {threshold:0.15});
-  projects.forEach(p => io.observe(p));
-
-  (function(){
-    const svg = document.getElementById('nodeSvg');
-    const field = document.getElementById('nodeField');
-    if(!svg) return;
-    const w = field.clientWidth, h = field.clientHeight;
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    const nodes = [];
-    const count = window.innerWidth < 700 ? 8 : 16;
-    for(let i=0;i<count;i++){
-      nodes.push({
-        x: Math.random()*w,
-        y: Math.random()*h*0.9 + h*0.05,
-        r: Math.random()*3+2,
-        cls: ['','n2','n3'][Math.floor(Math.random()*3)]
-      });
-    }
-    let linesHtml = '';
-    for(let i=0;i<nodes.length;i++){
-      for(let j=i+1;j<nodes.length;j++){
-        const dx = nodes[i].x-nodes[j].x, dy = nodes[i].y-nodes[j].y;
-        const dist = Math.sqrt(dx*dx+dy*dy);
-        if(dist < w*0.18){
-          linesHtml += `<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${nodes[j].x}" y2="${nodes[j].y}" opacity="${Math.max(0,0.25-dist/w)}"/>`;
-        }
-      }
-    }
-    let circlesHtml = nodes.map(n => `<circle class="${n.cls}" cx="${n.x}" cy="${n.y}" r="${n.r}"/>`).join('');
-    svg.innerHTML = linesHtml + circlesHtml;
-  })();
-</script>
-
-<script>(()=>{const b=document.getElementById('themeToggle');const root=document.documentElement;function sync(){const dark=root.dataset.theme==='dark';b.textContent=dark?'☀ Light':'☾ Dark';b.setAttribute('aria-pressed',String(dark))}sync();b.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('portfolio-theme',root.dataset.theme)}catch(e){}sync()})})();</script></body>
+<dialog id="project-preview" aria-labelledby="preview-caption">
+  <button type="button" class="preview-close" autofocus>Close preview</button>
+  <figure><img alt=""><figcaption id="preview-caption"></figcaption></figure>
+</dialog>
+</body>
 </html>
