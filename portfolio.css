@@ -427,6 +427,10 @@ html[lang="ar"] .gallery-label { font-family: var(--font-ar); letter-spacing: 0;
 .browser-bar { display: flex; align-items: center; gap: 6px; height: 26px; padding-inline: 12px; background: var(--bg-alt); border-block-end: 1px solid var(--line); }
 .browser-bar span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
 .browser-frame img { width: 100%; height: auto; }
+.combo { position: relative; padding-inline-end: 54px; padding-block-end: 44px; }
+.combo .phone { position: absolute; inset-inline-end: 0; bottom: 0; width: 118px; padding: 5px; border-radius: 20px; }
+.combo .phone img { border-radius: 15px; }
+.combo .phone:hover { transform: translateY(-6px); }
 .preview-trigger { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: inherit; cursor: zoom-in; }
 
 /* Lightbox */
@@ -614,6 +618,8 @@ html[data-theme="dark"] .issuer.aw { color: #ffb84d; }
   .mbar { display: block; width: 100%; margin: 0 0 6px; }
   .metrics tbody th { width: auto; }
   .phone { width: 150px; }
+  .combo { padding-inline-end: 40px; padding-block-end: 36px; }
+  .combo .phone { width: 96px; }
   .hero-ctas .btn { flex: 1 1 auto; justify-content: center; }
   .contact { border-radius: 24px; }
   .email-group { flex-wrap: wrap; justify-content: center; }
