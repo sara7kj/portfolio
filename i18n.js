@@ -23,7 +23,7 @@
       stars: 'stars',
       langLabel: 'اقرأ الموقع بالعربية',
       langText: 'ع',
-      title: 'Sara Aljaddou — AI Specialist & Software Developer'
+      title: 'Sara Aljaddou — Software Developer'
     },
     ar: {
       themeToDark: 'التبديل إلى الوضع الداكن',
@@ -41,7 +41,7 @@
       stars: 'نجوم',
       langLabel: 'Read in English',
       langText: 'EN',
-      title: 'ساره الجدوع — أخصائية ذكاء اصطناعي ومطوّرة برمجيات'
+      title: 'ساره الجدوع — مطوّرة برمجيات'
     }
   };
 
@@ -57,7 +57,7 @@
     themeToDark: ui.ar.themeToDark,
     menuOpen: ui.ar.menuOpen,
 
-    heroEyebrow: 'الرياض، السعودية · أخصائية ذكاء اصطناعي',
+    heroEyebrow: 'الرياض، السعودية · مطوّرة برمجيات',
     heroTag: 'أبني <strong>أنظمة ذكاء اصطناعي ثنائية اللغة</strong> تفهم السؤال بالعربية وتجد إجابته في مستند إنجليزي، إضافة إلى تطبيقات الجوال ولوحات المتابعة التي يستخدمها الناس للوصول إليها.',
     ctaProjects: 'استعرض المشاريع',
     ctaCv: 'تحميل السيرة الذاتية',
