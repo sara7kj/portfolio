@@ -239,7 +239,6 @@
       toggle.setAttribute('aria-label', ui[lang].langLabel);
       toggle.lang = lang === 'ar' ? 'en' : 'ar';
     }
-    try { localStorage.setItem('portfolio-lang', lang); } catch (e) {}
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
   }
 

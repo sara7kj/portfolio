@@ -27,10 +27,10 @@
 <!-- Applies saved theme and language before first paint so the page never flashes. -->
 <script>
 (function () {
-  var d = document.documentElement, t, l;
-  try { t = localStorage.getItem('portfolio-theme'); l = localStorage.getItem('portfolio-lang'); } catch (e) {}
-  var q = new URLSearchParams(location.search).get('lang');
-  if (q === 'ar' || q === 'en') l = q;
+  var d = document.documentElement, t;
+  try { t = localStorage.getItem('portfolio-theme'); } catch (e) {}
+  // Always opens in English; Arabic only via the toggle or a ?lang=ar link.
+  var l = new URLSearchParams(location.search).get('lang');
   if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   d.dataset.theme = t;
   if (l === 'ar') { d.lang = 'ar'; d.dir = 'rtl'; }

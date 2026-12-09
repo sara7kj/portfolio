@@ -22,7 +22,7 @@ A static site with no build step and no frameworks.
 ## Handy links
 
 - Arabic version: `https://saraaljaddou.is-a.dev/?lang=ar`
-- The visitor's language and theme choices are remembered in their browser.
+- The site always opens in English; visitors switch to Arabic with the ع button. The theme choice is remembered.
 
 ## Motion
 
