@@ -358,33 +358,26 @@
   /* ---------- Live GitHub details on each project ---------- */
   const ghEls = $$('.gh-meta[data-repo]');
   const ghData = {};
-  function ago(iso) {
-    const diff = (new Date(iso) - Date.now()) / 1000;
-    const units = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
-    const rtf = new Intl.RelativeTimeFormat(window.I18N?.lang || 'en', { numeric: 'auto' });
-    for (const [u, s] of units) if (Math.abs(diff) >= s || u === 'minute') return rtf.format(Math.round(diff / s), u);
-  }
   function renderGh() {
     ghEls.forEach(el => {
       const d = ghData[el.dataset.repo];
       if (!d) return;
       const parts = [];
-      if (d.stargazers_count > 0) parts.push(`★ ${d.stargazers_count}`);
-      if (d.pushed_at) parts.push(`${t('updated')} ${ago(d.pushed_at)}`);
-      el.textContent = parts.join(' · ');
-      el.dir = 'auto';
+      if (d.language) parts.push(`● ${d.language}`);
+      if (d.stargazers_count > 0) parts.push(`★ ${d.stargazers_count} ${t('stars')}`);
+      el.textContent = parts.join('  ·  ');
     });
   }
   ghEls.forEach(async el => {
     const repo = el.dataset.repo;
-    const key = 'gh:' + repo;
+    const key = 'gh2:' + repo;
     try {
       let data = JSON.parse(sessionStorage.getItem(key) || 'null');
       if (!data) {
         const res = await fetch(`https://api.github.com/repos/${repo}`, { headers: { Accept: 'application/vnd.github+json' } });
         if (!res.ok) return;
         const j = await res.json();
-        data = { stargazers_count: j.stargazers_count, pushed_at: j.pushed_at };
+        data = { stargazers_count: j.stargazers_count, language: j.language };
         try { sessionStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
       }
       ghData[repo] = data;

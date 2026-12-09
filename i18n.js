@@ -21,7 +21,6 @@
       sendErr: 'Something went wrong. Please email me directly instead.',
       enlarge: 'Enlarge image: ',
       stars: 'stars',
-      updated: 'updated',
       langLabel: 'اقرأ الموقع بالعربية',
       langText: 'ع',
       title: 'Sara Aljaddou — AI Specialist & Software Developer'
@@ -40,7 +39,6 @@
       sendErr: 'حدث خطأ ما، راسلني مباشرة عبر البريد الإلكتروني.',
       enlarge: 'تكبير الصورة: ',
       stars: 'نجوم',
-      updated: 'آخر تحديث',
       langLabel: 'Read in English',
       langText: 'EN',
       title: 'ساره الجدوع — أخصائية ذكاء اصطناعي ومطوّرة برمجيات'
