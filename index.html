@@ -1,817 +1,530 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sara Aljaddou — AI Specialist &amp; Software Developer</title>
-
-<meta name="description" content="Sara Aljaddou — AI Specialist in Riyadh building bilingual Arabic/English retrieval systems, facial-recognition apps, and the backends that keep them reliable.">
+<meta name="description" content="Sara Aljaddou — AI specialist in Riyadh building bilingual Arabic/English retrieval systems, facial-recognition apps, and the backends that keep them reliable.">
+<meta name="theme-color" content="#0e0f16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f4f8" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://saraaljaddou.is-a.dev/">
 <meta property="og:title" content="Sara Aljaddou — AI Specialist &amp; Software Developer">
-<meta property="og:description" content="Bilingual Arabic/English retrieval systems, facial-recognition attendance, and the backends behind them. CS graduate, PSAU 2026.">
+<meta property="og:description" content="Bilingual Arabic/English retrieval systems, facial-recognition attendance, and the backends behind them.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://sara7kj.github.io/portfolio/">
-<meta property="og:image" content="https://sara7kj.github.io/portfolio/images/og-cover.png">
+<meta property="og:url" content="https://saraaljaddou.is-a.dev/">
+<meta property="og:image" content="https://saraaljaddou.is-a.dev/images/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://saraaljaddou.is-a.dev/images/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234535C1'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' font-weight='700' fill='white' font-family='Arial'%3ESA%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sara Aljaddou","alternateName":"ساره الجدوع","jobTitle":"AI Specialist","url":"https://saraaljaddou.is-a.dev/","sameAs":["https://github.com/sara7kj","https://www.linkedin.com/in/saraaljaddou"]}</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg: #F1F3F6;
-    --bg-alt: #E8EBF2;
-    --panel: #FFFFFF;
-    --ink: #12131A;
-    --ink-soft: #565B68;
-    --ink-faint: #8B909D;
-    --accent: #4535C1;
-    --accent-soft: #E6E2FA;
-    --coral: #F2545B;
-    --teal: #0F9488;
-    --line: #D6DAE4;
-    --radius: 14px;
-    --maxw: 1120px;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Inter', sans-serif;
-    font-size:16px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
-  h1,h2,h3{font-family:'Inter', sans-serif; font-weight:600; letter-spacing:normal;}
-  a{color:inherit; text-decoration:none;}
-  .mono{font-family:'JetBrains Mono', monospace;}
-  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
-    outline:2px solid var(--accent); outline-offset:3px;
-  }
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  header{
-    position:sticky; top:0; z-index:50;
-    backdrop-filter:blur(10px);
-    background:rgba(241,243,246,0.85);
-    border-bottom:1px solid var(--line);
-  }
-  header .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
-  .brand{font-family:'Inter', sans-serif; font-weight:600; font-size:1.05rem;}
-  .brand span{color:var(--accent);}
-  nav ul{list-style:none; display:flex; gap:28px;}
-  nav a{font-size:0.85rem; color:var(--ink-soft); font-weight:500; transition:color .2s;}
-  nav a:hover{color:var(--accent);}
-  .nav-toggle{display:none;}
-
-  .hero{
-    position:relative;
-    padding:110px 0 90px;
-    overflow:hidden;
-  }
-  .hero .wrap{position:relative; z-index:2;}
-  .eyebrow{
-    font-family:'JetBrains Mono', monospace;
-    font-size:0.78rem;
-    letter-spacing:0.06em;
-    color:var(--teal);
-    text-transform:uppercase;
-    display:flex; align-items:center; gap:10px;
-    margin-bottom:22px;
-  }
-  .eyebrow::before{content:''; width:8px; height:8px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 4px rgba(15,148,136,0.15);}
-  .hero-name{
-    font-size:clamp(2.6rem, 7vw, 5rem);
-    line-height:1.02;
-    color:var(--ink);
-  }
-  .hero-name .ar{
-    font-family:'Cairo', sans-serif;
-    font-weight:700;
-    color:var(--accent);
-    font-size:0.55em;
-    display:block;
-    margin-top:8px;
-    direction:rtl;
-  }
-  .hero-tag{
-    max-width:640px;
-    font-size:1.15rem;
-    color:var(--ink-soft);
-    margin:26px 0 36px;
-  }
-  .hero-tag strong{color:var(--ink); font-weight:600;}
-  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
-  .btn{
-    display:inline-flex; align-items:center; gap:8px;
-    padding:13px 22px;
-    border-radius:999px;
-    font-size:0.9rem; font-weight:600;
-    transition:transform .18s ease, box-shadow .18s ease;
-    border:1px solid transparent;
-  }
-  .btn-primary{background:var(--ink); color:#fff;}
-  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(18,19,26,0.25);}
-  .btn-ghost{border-color:var(--line); color:var(--ink);}
-  .btn-ghost:hover{transform:translateY(-2px); border-color:var(--accent); color:var(--accent);}
-
-  .node-field{
-    position:absolute; inset:0; z-index:1; pointer-events:none;
-  }
-  .node-field svg{width:100%; height:100%;}
-  .node-field circle{fill:var(--accent); opacity:0.35;}
-  .node-field .n2{fill:var(--coral); opacity:0.3;}
-  .node-field .n3{fill:var(--teal); opacity:0.3;}
-  .node-field line{stroke:var(--line); stroke-width:1;}
-
-  section{padding:84px 0;}
-  .section-head{margin-bottom:48px; max-width:640px;}
-  .section-label{
-    font-family:'JetBrains Mono', monospace;
-    font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;
-    color:var(--accent); margin-bottom:12px; display:block;
-  }
-  .section-head h2{font-size:clamp(1.7rem, 3.2vw, 2.3rem);}
-  .section-head p{color:var(--ink-soft); margin-top:14px; font-size:1.02rem;}
-
-  .about{background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
-  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
-  .about-body p{color:var(--ink-soft); font-size:1.05rem; margin-bottom:18px;}
-  .about-body p strong{color:var(--ink);}
-  .stat-list{display:flex; flex-direction:column; gap:22px; border-left:2px solid var(--accent-soft); padding-left:24px;}
-  .stat .num{font-family:'Inter',sans-serif; font-size:1.8rem; color:var(--accent); line-height:1.2;}
-  .stat .label{font-size:0.85rem; color:var(--ink-faint); margin-top:2px;}
-
-  .project{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:32px;
-    margin-bottom:24px;
-    opacity:0; transform:translateY(18px);
-    transition:opacity .6s ease, transform .6s ease;
-  }
-  .project.in-view{opacity:1; transform:translateY(0);}
-  .project-top{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:8px;}
-  .project-title{font-size:1.35rem;}
-  .project-period{font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--ink-faint); white-space:nowrap;}
-  .project-desc{color:var(--ink-soft); margin:12px 0 24px; max-width:70ch;}
-
-  .pipeline{
-    display:grid;
-    grid-template-columns:1fr auto 1fr auto 1fr;
-    align-items:center;
-    gap:0;
-    background:var(--bg-alt);
-    border-radius:10px;
-    padding:20px;
-    margin-bottom:20px;
-  }
-  .stage{padding:0 14px;}
-  .stage .k{
-    font-family:'JetBrains Mono', monospace;
-    font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase;
-    color:var(--teal); display:block; margin-bottom:6px;
-  }
-  .stage.process .k{color:var(--accent);}
-  .stage.output .k{color:var(--coral);}
-  .stage .v{font-size:0.92rem; color:var(--ink); line-height:1.45;}
-  .arrow{color:var(--ink-faint); font-family:'JetBrains Mono', monospace; font-size:1.1rem; text-align:center;}
-
-  /* ---- Measured results ---- */
-  .metrics{
-    width:100%; border-collapse:collapse; margin:0 0 10px;
-    font-size:0.88rem;
-  }
-  .metrics caption{
-    font-family:'JetBrains Mono', monospace;
-    font-size:0.72rem; letter-spacing:0.05em;
-    color:var(--ink-faint); text-align:left; margin-bottom:12px;
-  }
-  .metrics th, .metrics td{
-    padding:11px 14px; text-align:left; border-bottom:1px solid var(--line);
-  }
-  .metrics th{
-    font-family:'JetBrains Mono', monospace; font-weight:500;
-    font-size:0.74rem; color:var(--ink-faint);
-  }
-  .metrics td{color:var(--ink-soft);}
-  .metrics tbody tr:last-child td{border-bottom:none;}
-  .metrics .num-base{font-family:'JetBrains Mono', monospace; color:var(--ink-faint);}
-  .metrics .num-win{font-family:'JetBrains Mono', monospace; color:var(--teal); font-weight:600;}
-  .metrics-note{
-    font-size:0.85rem; color:var(--ink-faint); margin-bottom:22px; max-width:70ch;
-  }
-
-  .figures{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
-    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-    padding:22px 0; margin-bottom:22px;
-  }
-  .figure .fnum{
-    display:block; font-family:'JetBrains Mono', monospace;
-    font-size:1.15rem; color:var(--teal); font-weight:500; margin-bottom:6px;
-  }
-  .figure .flabel{font-size:0.82rem; color:var(--ink-faint); line-height:1.45;}
-
-  .status-line{
-    display:flex; align-items:flex-start; gap:11px;
-    background:var(--bg-alt); border-radius:10px;
-    padding:14px 18px; margin-bottom:20px;
-    font-size:0.86rem; color:var(--ink-soft); max-width:74ch;
-  }
-  .status-line .dot{
-    flex:0 0 auto; width:8px; height:8px; border-radius:50%;
-    background:var(--coral); margin-top:7px;
-  }
-
-  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;}
-  .tag{
-    font-family:'JetBrains Mono', monospace;
-    font-size:0.72rem;
-    padding:5px 11px;
-    border-radius:999px;
-    background:var(--accent-soft);
-    color:var(--accent);
-  }
-  .project-links{display:flex; gap:18px; flex-wrap:wrap;}
-  .project-links a{font-size:0.85rem; font-weight:600; color:var(--ink); border-bottom:1px solid var(--ink); padding-bottom:1px; transition:color .2s, border-color .2s;}
-  .project-links a:hover{color:var(--accent); border-color:var(--accent);}
-
-  .project.featured{border-color:var(--accent); position:relative;}
-  .featured-badge{
-    display:inline-block;
-    font-family:'JetBrains Mono', monospace;
-    font-size:0.7rem; letter-spacing:0.05em; text-transform:uppercase;
-    color:var(--accent); background:var(--accent-soft);
-    padding:5px 12px; border-radius:999px; margin-bottom:16px;
-  }
-
-  .gallery-block{margin:26px 0;}
-  .gallery-label{
-    display:block; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em;
-    color:var(--ink-faint); margin-bottom:12px;
-  }
-
-  .gallery-mobile{
-    display:flex; gap:20px; overflow-x:auto; padding:4px 4px 14px;
-    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
-  }
-  .phone-frame{
-    flex:0 0 auto; width:180px; scroll-snap-align:start;
-    background:var(--ink); border-radius:26px; padding:8px;
-    box-shadow:0 16px 34px rgba(18,19,26,0.18);
-  }
-  .phone-notch{
-    width:46px; height:5px; border-radius:4px; background:rgba(255,255,255,0.25);
-    margin:0 auto 6px;
-  }
-  .phone-frame img{width:100%; display:block; border-radius:16px;}
-
-  .gallery-web{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
-  .gallery-web.single{grid-template-columns:1fr;}
-  .browser-frame{
-    border-radius:12px; overflow:hidden; border:1px solid var(--line);
-    box-shadow:0 16px 34px rgba(18,19,26,0.1); background:var(--panel);
-  }
-  .browser-bar{height:26px; background:var(--bg-alt); display:flex; align-items:center; gap:6px; padding:0 12px; border-bottom:1px solid var(--line);}
-  .browser-bar span{width:7px; height:7px; border-radius:50%; background:var(--line);}
-  .browser-frame img{width:100%; display:block;}
-
-  @media (max-width:760px){
-    .pipeline{grid-template-columns:1fr; gap:14px;}
-    .arrow{transform:rotate(90deg); padding:2px 0;}
-    .about-grid{grid-template-columns:1fr; gap:36px;}
-    .gallery-web{grid-template-columns:1fr;}
-    .figures{grid-template-columns:1fr; gap:18px;}
-  }
-  @media (max-width:560px){
-    .metrics{font-size:0.8rem;}
-    .metrics th, .metrics td{padding:9px 8px;}
-  }
-
-  .marquee{
-    position:relative; overflow:hidden; padding:6px 0; margin-bottom:20px;
-    -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  }
-  .marquee:last-child{margin-bottom:0;}
-  .marquee-track{
-    display:flex; gap:18px; width:max-content;
-    animation:scroll-x 40s linear infinite;
-  }
-  .marquee-reverse .marquee-track{animation-direction:reverse;}
-  .marquee:hover .marquee-track{animation-play-state:paused;}
-  @keyframes scroll-x{
-    from{transform:translateX(0);}
-    to{transform:translateX(-50%);}
-  }
-  .skill-chip{
-    flex:0 0 auto; display:flex; align-items:center; gap:12px;
-    padding:16px 26px; border-radius:14px;
-    background:var(--panel); border:1px solid var(--line);
-    box-shadow:0 4px 14px rgba(18,19,26,0.04);
-  }
-  .skill-chip img{width:28px; height:28px; display:block;}
-  .skill-chip span{font-size:1rem; font-weight:600; color:var(--ink); white-space:nowrap;}
-
-  @media (prefers-reduced-motion: reduce){
-    .marquee-track{animation:none; flex-wrap:wrap; width:auto;}
-    .marquee{-webkit-mask-image:none; mask-image:none;}
-    .project{opacity:1; transform:none; transition:none;}
-    html{scroll-behavior:auto;}
-  }
-
-  .timeline{position:relative; margin-top:8px;}
-  .timeline-item{
-    position:relative; padding:0 0 34px 34px; border-left:2px solid var(--line);
-  }
-  .timeline-item:last-child{border-left-color:transparent; padding-bottom:0;}
-  .timeline-item::before{
-    content:''; position:absolute; left:-9px; top:2px;
-    width:16px; height:16px; border-radius:50%;
-    background:var(--panel); border:3px solid var(--accent);
-  }
-  .timeline-item.win::before{border-color:var(--coral);}
-  .timeline-head{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;}
-  .timeline-role{font-family:'Inter',sans-serif; font-size:1.15rem; font-weight:600; color:var(--ink);}
-  .timeline-org{color:var(--accent); font-weight:600;}
-  .timeline-date{font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--ink-faint); white-space:nowrap;}
-  .timeline-desc{color:var(--ink-soft); font-size:0.96rem; margin-top:6px;}
-  .timeline-desc ul{margin:8px 0 0 18px;}
-  .timeline-desc li{margin-bottom:5px;}
-  .medal{
-    display:inline-block; font-family:'JetBrains Mono', monospace; font-size:0.72rem;
-    color:var(--coral); background:rgba(242,84,91,0.1); padding:3px 10px; border-radius:999px; margin-left:8px;
-  }
-
-  .cert-list{display:flex; flex-direction:column; gap:18px;}
-  .cert-card{
-    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
-    padding:28px 32px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;
-  }
-  .cert-card h3{font-size:1.1rem; margin-bottom:6px;}
-  .cert-card p{color:var(--ink-soft); font-size:0.92rem; max-width:70ch;}
-  .cert-year{font-family:'JetBrains Mono', monospace; color:var(--teal); font-size:0.85rem;}
-
-  .contact{background:var(--ink); color:#fff; border-radius:24px; margin:0 28px; padding:64px 48px; text-align:center;}
-  .contact .wrap{max-width:640px;}
-  .contact h2{color:#fff; font-size:clamp(1.9rem,4vw,2.6rem); margin-bottom:16px;}
-  .contact p{color:rgba(255,255,255,0.65); margin-bottom:36px; font-size:1.05rem;}
-  .contact-links{display:flex; justify-content:center; gap:16px; flex-wrap:wrap;}
-  .contact-links a{
-    padding:13px 22px; border-radius:999px; border:1px solid rgba(255,255,255,0.25);
-    font-size:0.9rem; font-weight:600; transition:background .2s, border-color .2s;
-  }
-  .contact-links a:hover{background:rgba(255,255,255,0.1); border-color:#fff;}
-  .contact-links a.primary{background:#fff; color:var(--ink); border-color:#fff;}
-  .contact-form{max-width:520px; margin:0 auto 36px; text-align:left;}
-  .form-row{display:flex; gap:14px; margin-bottom:14px;}
-  .contact-form input, .contact-form textarea{
-    width:100%; padding:14px 16px; border-radius:12px;
-    border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08);
-    color:#fff; font-family:'Inter', sans-serif; font-size:0.95rem; resize:vertical;
-  }
-  .contact-form input::placeholder, .contact-form textarea::placeholder{color:rgba(255,255,255,0.45);}
-  .contact-form input:focus, .contact-form textarea:focus{
-    outline:none; border-color:#fff; background:rgba(255,255,255,0.12);
-  }
-  .contact-form textarea{margin-bottom:16px;}
-  .form-btn{
-    background:#fff; color:var(--ink); border:none; cursor:pointer;
-    padding:14px 26px; border-radius:999px; font-family:'Inter', sans-serif;
-    font-size:0.95rem; font-weight:600; transition:transform .18s ease;
-  }
-  .form-btn:hover{transform:translateY(-2px);}
-  @media (max-width:560px){ .form-row{flex-direction:column; gap:14px;} }
-
-  footer{padding:36px 0; text-align:center; color:var(--ink-faint); font-size:0.82rem;}
-
-  @media (max-width:600px){
-    nav ul{display:none;}
-    .hero{padding:80px 0 60px;}
-    section{padding:60px 0;}
-    .contact{margin:0 16px; padding:48px 24px;}
-  }
-</style>
-<noscript><style>.project{opacity:1; transform:none;}</style></noscript>
-<link rel="canonical" href="https://sara7kj.github.io/portfolio/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234535C1'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' fill='white' font-family='serif'%3ESA%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sara Aljaddou","jobTitle":"AI Specialist","url":"https://sara7kj.github.io/portfolio/","sameAs":["https://github.com/sara7kj","https://www.linkedin.com/in/saraaljaddou"]}</script>
-<style>section[id]{scroll-margin-top:90px}.hero-name .ar{text-align:left} @media(max-width:760px){header .wrap{height:auto;min-height:64px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;gap:8px}header nav{display:block;width:100%;overflow-x:auto}header nav ul{display:flex;gap:16px;white-space:nowrap}section[id]{scroll-margin-top:120px}} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.project{opacity:1!important;transform:none!important}}</style>
-<style>
-html[data-theme="dark"]{--bg:#11121a;--bg-alt:#191b27;--panel:#202230;--ink:#f1f2fa;--ink-soft:#bdc1d1;--ink-faint:#a2a7bb;--accent:#b3a7ff;--accent-soft:#30294c;--line:#383b4c;--teal:#5ee0cc;color-scheme:dark}
-html[data-theme="dark"] header{background:rgba(17,18,26,.92)}html[data-theme="dark"] .btn-primary{background:#b3a7ff;color:#171324}html[data-theme="dark"] .contact{background:#25213b}
-.theme-toggle{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:.8rem;white-space:nowrap}
-.hero .wrap{animation:hero-enter .65s ease both}@keyframes hero-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.project,.cert-card{transition:box-shadow .25s,border-color .25s,transform .25s}.project:hover,.cert-card:hover{border-color:var(--accent);box-shadow:0 12px 36px rgba(69,53,193,.10)}
-@media(prefers-reduced-motion:reduce){.hero .wrap{animation:none}}
-</style><link rel="stylesheet" href="portfolio.css?v=tools">
-<script defer src="portfolio.js?v=tools"></script>
+<!-- Applies saved theme and language before first paint so the page never flashes. -->
+<script>
+(function () {
+  var d = document.documentElement, t, l;
+  try { t = localStorage.getItem('portfolio-theme'); l = localStorage.getItem('portfolio-lang'); } catch (e) {}
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'ar' || q === 'en') l = q;
+  if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  d.dataset.theme = t;
+  if (l === 'ar') { d.lang = 'ar'; d.dir = 'rtl'; }
+  d.classList.add('js');
+})();
+</script>
+<link rel="stylesheet" href="portfolio.css?v=2">
+<script defer src="i18n.js?v=2"></script>
+<script defer src="portfolio.js?v=2"></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header>
-  <div class="wrap">
-    <div class="brand">Sara<span>.</span>Aljaddou</div>
-    <nav aria-label="Main navigation">
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="Sara Aljaddou — home">Sara<span>.</span>Aljaddou</a>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:navLabel">
       <ul>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li>
+        <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
+        <li><a href="#about" data-i18n="navAbout">About</a></li>
+        <li><a href="#experience" data-i18n="navExperience">Experience</a></li>
+        <li><a href="#skills" data-i18n="navSkills">Skills</a></li>
+        <li><a href="#certifications" data-i18n="navCerts">Certifications</a></li>
+        <li><a href="#contact" data-i18n="navContact">Contact</a></li>
       </ul>
-    </nav><button class="theme-toggle" id="themeToggle" type="button" hidden aria-label="Dark mode" aria-pressed="false">Dark mode</button>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn lang-toggle" id="langToggle" type="button" aria-label="اقرأ الموقع بالعربية" lang="ar">ع</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" data-i18n-attr="aria-label:themeToDark">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-i18n-attr="aria-label:menuOpen">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap">
-    <span class="eyebrow">Riyadh, Saudi Arabia · AI Specialist</span>
-    <h1 id="hero-title" class="hero-name">Sara Aljaddou<span class="ar" lang="ar" dir="rtl">ساره الجدوع</span></h1>
-    <p class="hero-tag">I’m an AI specialist and software developer building bilingual AI systems, mobile apps, and real-time dashboards.</p>
-    <div class="hero-ctas">
-      <a href="#projects" class="btn btn-primary">View projects</a>
-      <a href="Sara_Aljaddou_CV.pdf" class="btn btn-ghost" download>Download CV</a>
-      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="heroEyebrow">Riyadh, Saudi Arabia · AI Specialist</span>
+      <h1 id="hero-title" class="hero-name">
+        <span class="hero-en" lang="en" dir="ltr">Sara Aljaddou</span>
+        <span class="hero-ar" lang="ar" dir="rtl">ساره الجدوع</span>
+      </h1>
+      <p class="hero-tag" data-i18n="heroTag">I build <strong>bilingual AI systems</strong> that understand a question in Arabic and find the answer in English — plus the mobile apps and dashboards people use them through.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary"><span data-i18n="ctaProjects">View projects</span> <span class="arr" aria-hidden="true">→</span></a>
+        <a href="Sara_Aljaddou_CV.pdf" class="btn btn-ghost" download data-i18n="ctaCv">Download CV</a>
+        <a href="#contact" class="btn btn-ghost" data-i18n="ctaContact">Get in touch</a>
+      </div>
     </div>
+
+    <figure class="demo-card" aria-labelledby="demo-caption">
+      <div class="demo-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="mono demo-title">NEXA · cross-lingual search</span>
+      </div>
+      <div class="demo-query">
+        <span class="mono demo-k" data-i18n="demoQuery">Query</span>
+        <div class="demo-input" lang="ar" dir="rtl"><span class="typed" data-text="كم يوم إجازة سنوية؟">كم يوم إجازة سنوية؟</span><span class="caret" aria-hidden="true"></span></div>
+      </div>
+      <ol class="demo-results">
+        <li class="hit">
+          <span class="pill" lang="en">EN</span>
+          <div class="hit-body">
+            <span class="mono hit-id">leave_en</span>
+            <span class="hit-text" lang="en" dir="ltr">Employees are entitled to 21 days of paid annual leave per year…</span>
+            <span class="meter"><i style="--v:.97"></i></span>
+          </div>
+          <span class="mono score" data-count="0.97" data-decimals="2">0.97</span>
+        </li>
+        <li class="miss">
+          <span class="pill" lang="ar">AR</span>
+          <div class="hit-body">
+            <span class="mono hit-id">sick_ar</span>
+            <span class="hit-text" lang="ar" dir="rtl">الإجازة المرضية مدفوعة الأجر لمدة ثلاثين يومًا…</span>
+            <span class="meter"><i style="--v:.12"></i></span>
+          </div>
+          <span class="mono score" data-count="0.12" data-decimals="2">0.12</span>
+        </li>
+      </ol>
+      <figcaption id="demo-caption" class="demo-caption" data-i18n="demoCaption">A replay of a real NEXA query: the Arabic question ranks the English policy first, above the Arabic document that only shares its language.</figcaption>
+    </figure>
   </div>
+  <a class="scroll-cue" href="#projects" aria-label="Scroll to projects" data-i18n-attr="aria-label:scrollCue"><span></span></a>
 </section>
 
-<section id="projects">
+<!-- ===================== PROJECTS ===================== -->
+<section id="projects" class="section">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Selected work</h2>
+    <div class="section-head" data-reveal>
+      <span class="section-label" data-i18n="projLabel">Selected work</span>
+      <h2 data-i18n="projTitle">Things I've built and measured</h2>
     </div>
 
-    <nav class="project-index" aria-label="Jump to a project">
-      <a href="#nexa"><strong>NEXA</strong><span>Arabic–English search with human approval for sensitive actions</span><small>Independent build · Recall@1: 0.38 → 0.92</small></a>
-      <a href="#presensee"><strong>PresenSee</strong><span>Face and location verification for trainee attendance</span><small>Graduation project · Flutter · Live demo</small></a>
-      <a href="#psau-assistant"><strong>PSAU Student Assistant</strong><span>Bilingual university policy assistant</span><small>Retrieval contributor · 80 source documents</small></a>
-      <a href="#iec-platform"><strong>Innovation &amp; Entrepreneurship Club</strong><span>Mobile-first event and workshop registration</span><small>Technical lead · Live platform</small></a>
+    <nav class="project-index" aria-label="Jump to a project" data-i18n-attr="aria-label:jumpLabel">
+      <a href="#nexa" data-reveal style="--d:0"><span class="pi-num mono">01</span><strong>NEXA</strong><span data-i18n="idxNexa">Arabic–English search with human approval for sensitive actions</span><small data-i18n="idxNexaMeta">Independent build · Recall@1: 0.38 → 0.92</small></a>
+      <a href="#presensee" data-reveal style="--d:1"><span class="pi-num mono">02</span><strong>PresenSee</strong><span data-i18n="idxPres">Face and location verification for trainee attendance</span><small data-i18n="idxPresMeta">Graduation project · Flutter · Live demo</small></a>
+      <a href="#psau-assistant" data-reveal style="--d:2"><span class="pi-num mono">03</span><strong data-i18n="idxPsauName">PSAU Student Assistant</strong><span data-i18n="idxPsau">Bilingual university policy assistant</span><small data-i18n="idxPsauMeta">Retrieval contributor · 80 source documents</small></a>
+      <a href="#iec-platform" data-reveal style="--d:3"><span class="pi-num mono">04</span><strong data-i18n="idxIecName">Innovation &amp; Entrepreneurship Club</strong><span data-i18n="idxIec">Mobile-first event and workshop registration</span><small data-i18n="idxIecMeta">Technical lead · Live platform</small></a>
     </nav>
 
-    <!-- ===================== NEXA ===================== -->
-    <div class="project featured" id="nexa">
-      <span class="featured-badge">★ Featured · Independent build</span>
+    <!-- NEXA -->
+    <article class="project featured" id="nexa" data-reveal>
+      <div class="project-meta">
+        <span class="badge" data-i18n="nexaBadge">★ Featured · Independent build</span>
+        <span class="gh-meta mono" data-repo="sara7kj/NEXA"></span>
+      </div>
       <div class="project-top">
-        <h3 class="project-title">NEXA — Bilingual Enterprise Operations Agent</h3>
+        <h3 class="project-title" data-i18n="nexaTitle">NEXA — Bilingual Enterprise Operations Agent</h3>
         <span class="project-period mono">2026</span>
       </div>
-
-      <p class="project-desc">I built and evaluated Arabic–English policy search and implemented an approval workflow for sensitive actions. Reranking raised Recall@1 from 0.38 to 0.92 on the evaluation below. The tool layer verifies identity and permissions before executing a request. The built components are covered by 71 tests, and the LangGraph orchestrator is in development.</p>
+      <p class="project-desc" data-i18n="nexaDesc">I built and evaluated Arabic–English policy search and implemented an approval workflow for sensitive actions. Reranking raised Recall@1 from 0.38 to 0.92 on the evaluation below. The tool layer verifies identity and permissions before executing a request.</p>
 
       <div class="pipeline">
-        <div class="stage input"><span class="k">Input</span><span class="v">A question in Arabic or English, or a request to change project state</span></div>
-        <div class="arrow">→</div>
-        <div class="stage process"><span class="k">Process</span><span class="v">Multilingual dense retrieval with cross-encoder reranking; enum-typed tool layer with role checks and a human approval gate</span></div>
-        <div class="arrow">→</div>
-        <div class="stage output"><span class="k">Output</span><span class="v">A cited cross-lingual answer, or an approved state change written with its audit record</span></div>
+        <div class="stage input"><span class="k" data-i18n="kIn">Input</span><span class="v" data-i18n="nexaIn">A question in Arabic or English, or a request to change project state</span></div>
+        <div class="flow" aria-hidden="true"><i></i></div>
+        <div class="stage process"><span class="k" data-i18n="kProc">Process</span><span class="v" data-i18n="nexaProc">Multilingual dense retrieval with cross-encoder reranking; typed tool layer with role checks and a human approval gate</span></div>
+        <div class="flow" aria-hidden="true"><i></i></div>
+        <div class="stage output"><span class="k" data-i18n="kOut">Output</span><span class="v" data-i18n="nexaOut">A cited cross-lingual answer, or an approved state change written with its audit record</span></div>
       </div>
 
       <table class="metrics">
-        <caption>Cross-lingual retrieval · 12 documents, 24 questions, answer never in the query's language</caption>
+        <caption data-i18n="nexaCaption">Cross-lingual retrieval · 12 documents, 24 questions, answer never in the query's language</caption>
         <thead>
-          <tr>
-            <th scope="col">Pipeline</th>
-            <th scope="col">Recall@1</th>
-            <th scope="col">Same-language bias</th>
-          </tr>
+          <tr><th scope="col" data-i18n="thPipeline">Pipeline</th><th scope="col">Recall@1 <span class="hint" data-i18n="hintHigher">higher is better</span></th><th scope="col" data-i18n="thBias">Same-language bias <span class="hint">0.50 = neutral</span></th></tr>
         </thead>
         <tbody>
           <tr>
-            <td>Dense retrieval only</td>
-            <td class="num-base">0.38</td>
-            <td class="num-base">0.62</td>
+            <th scope="row" data-i18n="rowDense">Dense retrieval only</th>
+            <td><span class="mbar base"><i style="--v:.38"></i></span><span class="mono" data-count="0.38" data-decimals="2">0.38</span></td>
+            <td><span class="mbar base"><i style="--v:.62"></i></span><span class="mono" data-count="0.62" data-decimals="2">0.62</span></td>
           </tr>
           <tr>
-            <td>Dense + cross-encoder rerank</td>
-            <td class="num-win">0.92</td>
-            <td class="num-win">0.08</td>
+            <th scope="row" data-i18n="rowRerank">Dense + cross-encoder rerank</th>
+            <td><span class="mbar win"><i style="--v:.92"></i></span><span class="mono win" data-count="0.92" data-decimals="2">0.92</span></td>
+            <td><span class="mbar win"><i style="--v:.08"></i></span><span class="mono win" data-count="0.08" data-decimals="2">0.08</span></td>
           </tr>
         </tbody>
       </table>
-      <p class="metrics-note">Recall@5 under dense retrieval alone was already 0.92 — the right document was being found, just not ranked first. Same-language bias measures how often the top result shares the query's language, where 0.50 is neutral. Reranking is what closed the gap.</p>
+      <p class="note" data-i18n="nexaNote">Recall@5 under dense retrieval alone was already 0.92 — the right document was being found, just not ranked first. Reranking is what closed the gap.</p>
 
       <div class="gallery-block">
-        <span class="gallery-label mono">An Arabic query returning an English source</span>
-        <div class="gallery-web single">
-          <figure class="browser-frame">
-            <div class="browser-bar"><span></span><span></span><span></span></div>
-            <img src="images/demo.png" alt="NEXA search results: an Arabic query scoring the correct English policy document at 0.97, well above the closest Arabic document at 0.12" loading="lazy">
-          </figure>
-        </div>
+        <span class="gallery-label mono" data-i18n="nexaShot">An Arabic query returning an English source</span>
+        <figure class="browser-frame">
+          <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img src="images/nexa-demo.webp" width="1461" height="431" alt="NEXA search API: the Arabic query 'How many days of annual leave?' scores the English annual-leave policy at 0.97, well above the Arabic sick-leave document at 0.12" loading="lazy" decoding="async">
+        </figure>
       </div>
 
       <div class="status-line">
-        <span class="dot"></span>
-        <span>Retrieval, authentication, the tool layer, and the approval flow are built, measured, and covered by 71 tests. The LangGraph agent that orchestrates the tools is specified and in progress. All data in the repository is synthetic.</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span data-i18n="nexaStatus">Retrieval, authentication, the tool layer, and the approval flow are built, measured, and covered by 71 tests. The LangGraph agent that orchestrates the tools is specified and in progress. All data in the repository is synthetic.</span>
       </div>
 
-      <div class="tags">
-        <span class="tag">Cross-lingual RAG</span><span class="tag">Cross-encoder Reranking</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">SQLAlchemy</span><span class="tag">JWT + Argon2</span><span class="tag">Access Control</span><span class="tag">Pytest</span>
-      </div>
+      <ul class="tags" aria-label="Tech stack" data-i18n-attr="aria-label:stackLabel">
+        <li>Cross-lingual RAG</li><li>Cross-encoder Reranking</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>JWT + Argon2</li><li>Access Control</li><li>Pytest</li>
+      </ul>
       <div class="project-links">
         <a href="https://github.com/sara7kj/NEXA" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://github.com/sara7kj/NEXA/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture decisions ↗</a>
-        <a href="https://github.com/sara7kj/NEXA/blob/main/docs/adr/ADR-009-embeddings.md" target="_blank" rel="noopener">Retrieval evaluation ↗</a>
+        <a href="https://github.com/sara7kj/NEXA/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener" data-i18n="lnkArch">Architecture decisions ↗</a>
+        <a href="https://github.com/sara7kj/NEXA/blob/main/docs/adr/ADR-009-embeddings.md" target="_blank" rel="noopener" data-i18n="lnkEval">Retrieval evaluation ↗</a>
       </div>
-    </div>
+    </article>
 
-    <!-- ===================== PresenSee ===================== -->
-    <div class="project featured" id="presensee">
-      <span class="featured-badge">★ Featured · Graduation Project</span>
-      <div class="project-top">
-        <h3 class="project-title">PresenSee — Smart Attendance Tracking System</h3>
-        <span class="project-period mono">2025–2026</span>
+    <!-- PresenSee -->
+    <article class="project featured" id="presensee" data-reveal>
+      <div class="project-meta">
+        <span class="badge" data-i18n="presBadge">★ Featured · Graduation project</span>
+        <span class="gh-meta mono" data-repo="sara7kj/presensee"></span>
       </div>
-      <p class="project-desc">A trainee opens the app, glances at their phone, and their attendance is verified and logged before they've sat down — no sign-in sheets, no manual roll call. PresenSee confirms who someone is and where they are in the same moment, then turns that into a live picture supervisors can act on: who's present, who's excused, who needs a follow-up. Built as my graduation project — a cross-platform Flutter app, face verification with the MLFaceNet model, and Firebase handling authentication and real-time sync.</p>
+      <div class="project-top">
+        <h3 class="project-title" data-i18n="presTitle">PresenSee — Smart Attendance Tracking System</h3>
+        <span class="project-period mono" dir="ltr">2025–2026</span>
+      </div>
+      <p class="project-desc" data-i18n="presDesc">A trainee opens the app, glances at their phone, and their attendance is verified and logged before they've sat down — no sign-in sheets, no manual roll call. PresenSee confirms who someone is and where they are in the same moment, then turns that into a live picture supervisors can act on: who's present, who's excused, who needs a follow-up.</p>
 
       <div class="pipeline">
-        <div class="stage input"><span class="k">Input</span><span class="v">Trainee's face + live GPS location</span></div>
-        <div class="arrow">→</div>
-        <div class="stage process"><span class="k">Process</span><span class="v">MLFaceNet face verification + GPS validation, with Firebase auth and real-time sync</span></div>
-        <div class="arrow">→</div>
-        <div class="stage output"><span class="k">Output</span><span class="v">Supervisor dashboard with real-time analytics &amp; automated reporting</span></div>
+        <div class="stage input"><span class="k" data-i18n="kIn">Input</span><span class="v" data-i18n="presIn">Trainee's face + live GPS location</span></div>
+        <div class="flow" aria-hidden="true"><i></i></div>
+        <div class="stage process"><span class="k" data-i18n="kProc">Process</span><span class="v" data-i18n="presProc">MLFaceNet face verification + GPS validation, with Firebase auth and real-time sync</span></div>
+        <div class="flow" aria-hidden="true"><i></i></div>
+        <div class="stage output"><span class="k" data-i18n="kOut">Output</span><span class="v" data-i18n="presOut">Supervisor dashboard with real-time analytics and automated reporting</span></div>
       </div>
 
       <div class="gallery-block">
-        <span class="gallery-label mono">Trainee app</span>
-        <div class="gallery-mobile">
-          <figure class="phone-frame">
-            <div class="phone-notch"></div>
-            <img src="images/signup.png" alt="PresenSee sign-up screen" loading="lazy">
-          </figure>
-          <figure class="phone-frame">
-            <div class="phone-notch"></div>
-            <img src="images/loadingGPS.png" alt="PresenSee check-in screen with location and face verification steps" loading="lazy">
-          </figure>
-          <figure class="phone-frame">
-            <div class="phone-notch"></div>
-            <img src="images/Screenshot_1778522927.png" alt="PresenSee home screen showing an active session timer and check-out action" loading="lazy">
-          </figure>
-          <figure class="phone-frame">
-            <div class="phone-notch"></div>
-            <img src="images/Attend.png" alt="PresenSee attendance history list with present and absent totals" loading="lazy">
-          </figure>
-          <figure class="phone-frame">
-            <div class="phone-notch"></div>
-            <img src="images/exec.png" alt="PresenSee excuse request screen" loading="lazy">
-          </figure>
-          <figure class="phone-frame">
-            <div class="phone-notch"></div>
-            <img src="images/date.png" alt="PresenSee date selection screen" loading="lazy">
-          </figure>
-          <figure class="phone-frame">
-            <div class="phone-notch"></div>
-            <img src="images/execD.png" alt="PresenSee excuse details screen" loading="lazy">
-          </figure>
+        <div class="gallery-head">
+          <span class="gallery-label mono" data-i18n="presApp">Trainee app</span>
+          <div class="gallery-nav">
+            <button type="button" class="icon-btn sm" data-scroll="-1" aria-label="Previous screens" data-i18n-attr="aria-label:prevScreens"><span class="arr" aria-hidden="true">←</span></button>
+            <button type="button" class="icon-btn sm" data-scroll="1" aria-label="Next screens" data-i18n-attr="aria-label:nextScreens"><span class="arr" aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="gallery-mobile" tabindex="0" aria-label="Trainee app screens" data-i18n-attr="aria-label:presApp">
+          <figure class="phone"><img src="images/presensee-signup.webp" width="540" height="1170" alt="PresenSee sign-up screen" loading="lazy" decoding="async"></figure>
+          <figure class="phone"><img src="images/presensee-checkin.webp" width="540" height="1170" alt="PresenSee check-in screen with location and face verification steps" loading="lazy" decoding="async"></figure>
+          <figure class="phone"><img src="images/presensee-home.webp" width="540" height="1170" alt="PresenSee home screen showing an active session timer and check-out action" loading="lazy" decoding="async"></figure>
+          <figure class="phone"><img src="images/presensee-history.webp" width="540" height="1170" alt="PresenSee attendance history with present and absent totals" loading="lazy" decoding="async"></figure>
+          <figure class="phone"><img src="images/presensee-excuse.webp" width="540" height="1170" alt="PresenSee excuse request screen" loading="lazy" decoding="async"></figure>
+          <figure class="phone"><img src="images/presensee-date.webp" width="540" height="1170" alt="PresenSee date selection screen" loading="lazy" decoding="async"></figure>
+          <figure class="phone"><img src="images/presensee-excuse-details.webp" width="540" height="1170" alt="PresenSee excuse details screen" loading="lazy" decoding="async"></figure>
         </div>
       </div>
 
       <div class="gallery-block">
-        <span class="gallery-label mono">Supervisor dashboard</span>
+        <span class="gallery-label mono" data-i18n="presDash">Supervisor dashboard</span>
         <div class="gallery-web">
           <figure class="browser-frame">
-            <div class="browser-bar"><span></span><span></span><span></span></div>
-            <img src="images/presensee-dashboard-overview.png" alt="PresenSee supervisor dashboard with attendance stats and today's performance chart" loading="lazy">
+            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="images/presensee-dashboard-overview.webp" width="1600" height="916" alt="PresenSee supervisor dashboard with attendance stats and today's performance chart" loading="lazy" decoding="async">
           </figure>
           <figure class="browser-frame">
-            <div class="browser-bar"><span></span><span></span><span></span></div>
-            <img src="images/presensee-dashboard-students.png" alt="PresenSee students list with search and progress tracking" loading="lazy">
+            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="images/presensee-dashboard-students.webp" width="1600" height="913" alt="PresenSee students list with search and progress tracking" loading="lazy" decoding="async">
           </figure>
         </div>
       </div>
 
-      <div class="tags">
-        <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span><span class="tag">MLFaceNet</span><span class="tag">Facial Recognition</span><span class="tag">GPS Validation</span><span class="tag">Dashboards</span>
-      </div>
+      <ul class="tags" aria-label="Tech stack" data-i18n-attr="aria-label:stackLabel">
+        <li>Flutter</li><li>Dart</li><li>Firebase</li><li>MLFaceNet</li><li>Facial Recognition</li><li>GPS Validation</li><li>Dashboards</li>
+      </ul>
       <div class="project-links">
-        <a href="https://presensee-1989d.web.app/" target="_blank" rel="noopener">Live demo ↗</a>
+        <a href="https://presensee-1989d.web.app/" target="_blank" rel="noopener" data-i18n="lnkDemo">Live demo ↗</a>
         <a href="https://github.com/sara7kj/presensee" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-    </div>
+    </article>
 
-    <!-- ===================== PSAU Chatbot ===================== -->
-    <div class="project" id="psau-assistant">
+    <!-- PSAU -->
+    <article class="project" id="psau-assistant" data-reveal>
+      <div class="project-meta">
+        <span class="badge quiet" data-i18n="psauBadge">Team project · Retrieval</span>
+        <span class="gh-meta mono" data-repo="HaneenAldossari/psau-chatbot-retrieval"></span>
+      </div>
       <div class="project-top">
-        <h3 class="project-title">Bilingual RAG Chatbot — PSAU Student Assistant</h3>
+        <h3 class="project-title" data-i18n="psauTitle">Bilingual RAG Chatbot — PSAU Student Assistant</h3>
         <span class="project-period mono">2026</span>
       </div>
-      <p class="project-desc">Students ask the same questions every semester — admissions, policies, study plans, deadlines — and the answers sit buried in documents nobody reads. This assistant answers them conversationally in Arabic or English, retrieving from a curated set of 80 university documents so every answer is grounded in real policy instead of an invented one. Co-built in a team of four; I worked on the retrieval side.</p>
+      <p class="project-desc" data-i18n="psauDesc">Students ask the same questions every semester — admissions, policies, study plans, deadlines — and the answers sit buried in documents nobody reads. This assistant answers them in Arabic or English, retrieving from 80 university documents so every answer is grounded in real policy. Co-built in a team of four; I worked on the retrieval side.</p>
 
       <div class="pipeline">
-        <div class="stage input"><span class="k">Input</span><span class="v">Student question, Arabic or English</span></div>
-        <div class="arrow">→</div>
-        <div class="stage process"><span class="k">Process</span><span class="v">Hybrid retrieval — BM25 keyword search fused with multilingual dense embeddings in FAISS via Reciprocal Rank Fusion</span></div>
-        <div class="arrow">→</div>
-        <div class="stage output"><span class="k">Output</span><span class="v">A cited answer generated under a strict grounding prompt, restricted to retrieved context</span></div>
+        <div class="stage input"><span class="k" data-i18n="kIn">Input</span><span class="v" data-i18n="psauIn">Student question, Arabic or English</span></div>
+        <div class="flow" aria-hidden="true"><i></i></div>
+        <div class="stage process"><span class="k" data-i18n="kProc">Process</span><span class="v" data-i18n="psauProc">Hybrid retrieval — BM25 keyword search fused with multilingual embeddings in FAISS via Reciprocal Rank Fusion</span></div>
+        <div class="flow" aria-hidden="true"><i></i></div>
+        <div class="stage output"><span class="k" data-i18n="kOut">Output</span><span class="v" data-i18n="psauOut">A cited answer generated under a strict grounding prompt, restricted to retrieved context</span></div>
       </div>
 
       <div class="figures">
-        <div class="figure">
-          <span class="fnum">0.762 → 0.857</span>
-          <span class="flabel">Arabic retrieval MRR, after query normalization and a bilingual academic glossary</span>
-        </div>
-        <div class="figure">
-          <span class="fnum">100%</span>
-          <span class="flabel">Recall@3 in both languages — the correct source always reaches the model</span>
-        </div>
-        <div class="figure">
-          <span class="fnum">&lt; 1s</span>
-          <span class="flabel">Cited answer returned, via Llama 3.3 70B on the Groq API</span>
-        </div>
+        <div class="figure"><span class="fnum mono"><span data-count="0.762" data-decimals="3">0.762</span> → <span data-count="0.857" data-decimals="3">0.857</span></span><span class="flabel" data-i18n="psauF1">Arabic retrieval MRR, after query normalization and a bilingual academic glossary</span></div>
+        <div class="figure"><span class="fnum mono"><span data-count="100">100</span>%</span><span class="flabel" data-i18n="psauF2">Recall@3 in both languages — the correct source always reaches the model</span></div>
+        <div class="figure"><span class="fnum mono">&lt; 1s</span><span class="flabel" data-i18n="psauF3">To a cited answer, via Llama 3.3 70B on the Groq API</span></div>
       </div>
+      <p class="note" data-i18n="psauNote">Arabic retrieval was the hard part: matching how a student actually phrases a question to how a policy document formally states it.</p>
 
-      <p class="metrics-note">Arabic retrieval was the hard part: matching how a student actually phrases a question to how a policy document formally states it.</p>
-
-      <div class="tags">
-        <span class="tag">Hybrid Retrieval</span><span class="tag">FAISS</span><span class="tag">BM25</span><span class="tag">Arabic NLP</span><span class="tag">Llama 3.3 70B</span><span class="tag">Groq API</span><span class="tag">Streamlit</span>
-      </div>
+      <ul class="tags" aria-label="Tech stack" data-i18n-attr="aria-label:stackLabel">
+        <li>Hybrid Retrieval</li><li>FAISS</li><li>BM25</li><li>Arabic NLP</li><li>Llama 3.3 70B</li><li>Groq API</li><li>Streamlit</li>
+      </ul>
       <div class="project-links">
         <a href="https://github.com/HaneenAldossari/psau-chatbot-retrieval" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-    </div>
+    </article>
 
-    <!-- ===================== IEC Platform ===================== -->
-    <div class="project" id="iec-platform">
+    <!-- IEC -->
+    <article class="project" id="iec-platform" data-reveal>
+      <div class="project-meta">
+        <span class="badge quiet" data-i18n="iecBadge">Technical lead · In production</span>
+      </div>
       <div class="project-top">
-        <h3 class="project-title">Innovation &amp; Entrepreneurship Club Platform</h3>
-        <span class="project-period mono">King Saud University · 2025–Present</span>
+        <h3 class="project-title" data-i18n="iecTitle">Innovation &amp; Entrepreneurship Club Platform</h3>
+        <span class="project-period mono" data-i18n="iecPeriod">King Saud University · 2025–Present</span>
       </div>
-      <p class="project-desc">The club's events and workshops lived scattered across posts and group chats. I led technical development on the official platform that replaced them — built mobile-first in Flutter Web, since nearly every student arrives from a phone. Live and in active production use, with event and workshop registration, club news, and entrepreneurship resources.</p>
+      <p class="project-desc" data-i18n="iecDesc">The club's events and workshops lived scattered across posts and group chats. I led technical development on the official platform that replaced them — built mobile-first in Flutter Web, since nearly every student arrives from a phone. Live with event and workshop registration, club news, and entrepreneurship resources.</p>
       <div class="pipeline">
-        <div class="stage input"><span class="k">Input</span><span class="v">Club events, workshops &amp; entrepreneurship resources</span></div>
-        <div class="arrow">→</div>
-        <div class="stage process"><span class="k">Process</span><span class="v">Responsive Flutter Web application, built and led as technical lead</span></div>
-        <div class="arrow">→</div>
-        <div class="stage output"><span class="k">Output</span><span class="v">A live platform in production use across phone, tablet, and desktop</span></div>
+        <div class="stage input"><span class="k" data-i18n="kIn">Input</span><span class="v" data-i18n="iecIn">Club events, workshops and entrepreneurship resources</span></div>
+        <div class="flow" aria-hidden="true"><i></i></div>
+        <div class="stage process"><span class="k" data-i18n="kProc">Process</span><span class="v" data-i18n="iecProc">Responsive Flutter Web application, built and led as technical lead</span></div>
+        <div class="flow" aria-hidden="true"><i></i></div>
+        <div class="stage output"><span class="k" data-i18n="kOut">Output</span><span class="v" data-i18n="iecOut">A live platform in production use across phone, tablet, and desktop</span></div>
       </div>
-      <div class="tags">
-        <span class="tag">Flutter Web</span><span class="tag">Dart</span><span class="tag">Tech Leadership</span><span class="tag">Responsive Design</span>
-      </div>
+      <ul class="tags" aria-label="Tech stack" data-i18n-attr="aria-label:stackLabel">
+        <li>Flutter Web</li><li>Dart</li><li>Tech Leadership</li><li>Responsive Design</li>
+      </ul>
       <div class="project-links">
-        <a href="https://iecksu.com/homepage" target="_blank" rel="noopener">Visit website ↗</a>
+        <a href="https://iecksu.com/homepage" target="_blank" rel="noopener" data-i18n="lnkSite">Visit website ↗</a>
       </div>
-    </div>
-
+    </article>
   </div>
 </section>
 
-<section class="about" id="about">
-  <div class="wrap">
-    <div class="about-grid">
-      <div class="about-body">
-        <span class="section-label">About</span>
-        <h2 style="margin-bottom:20px;">I build systems that answer in the language you asked in.</h2>
-        <p>I'm a <strong>Computer Science graduate (2026)</strong> from Prince Sattam bin Abdulaziz University. My work sits where retrieval, language models, and real product constraints meet — particularly Arabic-language systems, where the tooling is still thin.</p>
-        <p>Most of what I build ends up looking like a pipeline: something comes in, gets processed by a model or a service, and comes out as a decision, an answer, or a dashboard someone acts on. The projects below are laid out that way because that's how they were built.</p>
-        <p>Alongside my degree, I interned with TAHAKOM's EPMO, led technical development on a student innovation club platform now live in production, and placed 4th at Sattamathon.</p>
-      </div>
-      <div class="stat-list">
-        <div class="stat"><div class="num">4</div><div class="label">Selected projects across AI retrieval and software development</div></div>
-        <div class="stat"><div class="num">AR + EN</div><div class="label">Bilingual retrieval, measured in both directions rather than assumed</div></div>
-        <div class="stat"><div class="num">2026</div><div class="label">B.Sc. Computer Science, Prince Sattam bin Abdulaziz University</div></div>
-      </div>
+<!-- ===================== ABOUT ===================== -->
+<section class="section band" id="about">
+  <div class="wrap about-grid">
+    <div class="about-body" data-reveal>
+      <span class="section-label" data-i18n="aboutLabel">About</span>
+      <h2 data-i18n="aboutTitle">I build systems that answer in the language you asked in.</h2>
+      <p data-i18n="aboutP1">I'm a <strong>Computer Science graduate (2026)</strong> from Prince Sattam bin Abdulaziz University. My work sits where retrieval, language models, and real product constraints meet — particularly Arabic-language systems, where the tooling is still thin.</p>
+      <p data-i18n="aboutP2">Most of what I build ends up looking like a pipeline: something comes in, gets processed by a model or a service, and comes out as a decision, an answer, or a dashboard someone acts on. The projects above are laid out that way because that's how they were built.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat" data-reveal style="--d:0"><div class="num mono" data-count="0.92" data-decimals="2">0.92</div><div class="label" data-i18n="stat1">Cross-lingual Recall@1 after reranking, up from 0.38</div></div>
+      <div class="stat" data-reveal style="--d:1"><div class="num mono"><span data-count="100">100</span>%</div><div class="label" data-i18n="stat2">Recall@3 in Arabic and English on the PSAU assistant</div></div>
+      <div class="stat" data-reveal style="--d:2"><div class="num mono" data-count="8">8</div><div class="label" data-i18n="stat3">Certifications from NVIDIA, SDAIA, AWS and more</div></div>
+      <div class="stat" data-reveal style="--d:3"><div class="num mono" data-i18n="stat4num">4th</div><div class="label" data-i18n="stat4">Place at Sattamathon Hackathon, 2026</div></div>
     </div>
   </div>
 </section>
 
-<section id="experience" class="about">
+<!-- ===================== EXPERIENCE ===================== -->
+<section class="section" id="experience">
   <div class="wrap">
-    <div class="section-head">
-      <span class="section-label">Experience &amp; Achievements</span>
-      <h2>Where I've been</h2>
+    <div class="section-head" data-reveal>
+      <span class="section-label" data-i18n="expLabel">Experience &amp; achievements</span>
+      <h2 data-i18n="expTitle">Where I've been</h2>
     </div>
-    <div class="timeline"><div class="timeline-item"><div class="timeline-head"><div><span class="timeline-role">AI Specialist</span></div><span class="timeline-date">Oct 2026 – Present</span></div></div>
-      <div class="timeline-item">
+    <ol class="timeline">
+      <li class="timeline-item" data-reveal>
         <div class="timeline-head">
-          <div><span class="timeline-role">Cooperative Training — EPMO</span> · <span class="timeline-org">TAHAKOM</span></div>
-          <span class="timeline-date">Jun 2026 – Aug 2026</span>
+          <div><span class="timeline-role" data-i18n="exp1Role">Cooperative Training — EPMO</span> · <span class="timeline-org" data-i18n="exp1Org">TAHAKOM</span></div>
+          <span class="timeline-date mono" data-i18n="exp1Date">Jun – Aug 2026</span>
         </div>
         <div class="timeline-desc">
-          <p>Enterprise Project Management Office, Riyadh.</p>
+          <p data-i18n="exp1Where">Enterprise Project Management Office, Riyadh.</p>
           <ul>
-            <li>Automated recurring project reporting with Python and Power Automate, consolidating and validating data from multiple sources and cutting four hours of manual work per week.</li>
-            <li>Built and maintained a Power BI dashboard tracking project performance, timelines, and deliverables — replacing the previous manual reporting cycle entirely.</li>
-            <li>Supported the technical team on digital tooling, joining requirements meetings and resolving reporting issues.</li>
+            <li data-i18n="exp1a">Automated recurring project reporting with Python and Power Automate, consolidating and validating data from multiple sources and cutting four hours of manual work per week.</li>
+            <li data-i18n="exp1b">Built and maintained a Power BI dashboard tracking project performance, timelines, and deliverables — replacing the previous manual reporting cycle entirely.</li>
+            <li data-i18n="exp1c">Supported the technical team on digital tooling, joining requirements meetings and resolving reporting issues.</li>
           </ul>
         </div>
-      </div>
-      <div class="timeline-item win">
+      </li>
+      <li class="timeline-item win" data-reveal>
         <div class="timeline-head">
-          <div><span class="timeline-role">Sattamathon Hackathon</span><span class="medal">🏆 4th Place</span></div>
-          <span class="timeline-date">2026</span>
+          <div><span class="timeline-role" data-i18n="exp2Role">Sattamathon Hackathon</span><span class="medal" data-i18n="exp2Medal">🏆 4th place</span></div>
+          <span class="timeline-date mono">2026</span>
         </div>
-        <p class="timeline-desc">Competed against university teams and placed 4th, building and pitching a working prototype under time pressure.</p>
-      </div>
-      <div class="timeline-item">
+        <p class="timeline-desc" data-i18n="exp2Desc">Competed against university teams and placed 4th, building and pitching a working prototype under time pressure.</p>
+      </li>
+      <li class="timeline-item" data-reveal>
         <div class="timeline-head">
-          <div><span class="timeline-role">Digital Innovation Hackathon</span> · <span class="timeline-org">Participant</span></div>
-          <span class="timeline-date">2026</span>
+          <div><span class="timeline-role" data-i18n="exp3Role">Digital Innovation Hackathon</span> · <span class="timeline-org" data-i18n="exp3Org">Participant</span></div>
+          <span class="timeline-date mono">2026</span>
         </div>
-        <p class="timeline-desc">Took part in an intensive innovation challenge, collaborating on a rapid prototype from concept to demo.</p>
-      </div>
-    </div>
+        <p class="timeline-desc" data-i18n="exp3Desc">Took part in an intensive innovation challenge, collaborating on a rapid prototype from concept to demo.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<section id="skills">
+<!-- ===================== SKILLS ===================== -->
+<section class="section band" id="skills">
   <div class="wrap">
-    <div class="section-head">
-      <span class="section-label">Skills</span>
-      <h2>What I work with</h2>
-      <button class="skills-motion-toggle" type="button" hidden>Pause tools animation</button>
-    </div>
-
-    <div class="marquee" aria-label="Languages and core tools">
-      <div class="marquee-track">
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/python" alt=""><span>Python</span></div>
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/openjdk" alt=""><span>Java</span></div>
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/javascript" alt=""><span>JavaScript</span></div>
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/cplusplus" alt=""><span>C++</span></div>
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/dart" alt=""><span>Dart</span></div>
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/flutter" alt=""><span>Flutter</span></div>
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/mysql" alt=""><span>SQL</span></div>
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/git" alt=""><span>Git</span></div>
+    <div class="section-head with-action" data-reveal>
+      <div>
+        <span class="section-label" data-i18n="skillsLabel">Skills</span>
+        <h2 data-i18n="skillsTitle">What I work with</h2>
       </div>
+      <button class="chip-btn skills-motion-toggle" type="button" hidden>Pause animation</button>
     </div>
-
-    <div class="marquee marquee-reverse" aria-label="AI, backend and data tools">
-      <div class="marquee-track">
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/huggingface" alt=""><span>Embeddings &amp; Rerankers</span></div>
-        <div class="skill-chip"><span>LLMs &amp; RAG</span></div>
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/fastapi" alt=""><span>FastAPI</span></div>
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/postgresql" alt=""><span>PostgreSQL</span></div>
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/firebase" alt=""><span>Firebase</span></div>
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/streamlit" alt=""><span>Streamlit</span></div>
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/pytest" alt=""><span>Pytest</span></div>
-        <div class="skill-chip"><img src="https://cdn.simpleicons.org/raspberrypi" alt=""><span>Embedded Systems</span></div>
-      </div>
-    </div>
+  </div>
+  <div class="marquee" aria-label="Languages and core tools" data-i18n-attr="aria-label:skillsRow1">
+    <ul class="marquee-track">
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/python" alt="" width="26" height="26"><span>Python</span></li>
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/openjdk/888" alt="" width="26" height="26"><span>Java</span></li>
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/javascript" alt="" width="26" height="26"><span>JavaScript</span></li>
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/cplusplus" alt="" width="26" height="26"><span>C++</span></li>
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/dart" alt="" width="26" height="26"><span>Dart</span></li>
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/flutter" alt="" width="26" height="26"><span>Flutter</span></li>
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/mysql" alt="" width="26" height="26"><span>SQL</span></li>
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/git" alt="" width="26" height="26"><span>Git</span></li>
+    </ul>
+  </div>
+  <div class="marquee reverse" aria-label="AI, backend and data tools" data-i18n-attr="aria-label:skillsRow2">
+    <ul class="marquee-track">
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/huggingface" alt="" width="26" height="26"><span>Embeddings &amp; Rerankers</span></li>
+      <li class="skill-chip"><svg class="chip-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg><span>LLMs &amp; RAG</span></li>
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/fastapi" alt="" width="26" height="26"><span>FastAPI</span></li>
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/postgresql" alt="" width="26" height="26"><span>PostgreSQL</span></li>
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/firebase" alt="" width="26" height="26"><span>Firebase</span></li>
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/streamlit" alt="" width="26" height="26"><span>Streamlit</span></li>
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/pytest" alt="" width="26" height="26"><span>Pytest</span></li>
+      <li class="skill-chip"><img src="https://cdn.simpleicons.org/raspberrypi" alt="" width="26" height="26"><span>Embedded Systems</span></li>
+    </ul>
   </div>
 </section>
 
-<section id="certifications">
+<!-- ===================== CERTIFICATIONS ===================== -->
+<section class="section" id="certifications">
   <div class="wrap">
-    <div class="section-head">
-      <span class="section-label">Certifications</span>
-      <h2>Professional development</h2>
+    <div class="section-head" data-reveal>
+      <span class="section-label" data-i18n="certLabel">Certifications</span>
+      <h2 data-i18n="certTitle">Professional development</h2>
     </div>
-    <div class="cert-list"><div class="cert-card"><div><h3>Fundamentals of Accelerated Computing with CUDA Python</h3><p>NVIDIA — Certificate of Competency · September 2026</p><a class="credential-link" href="certificates/nvidia-cuda-python.pdf" aria-label="View certificate: NVIDIA CUDA Python (PDF)">View certificate <span aria-hidden="true">↗</span></a></div><span class="cert-year">2026</span></div><div class="cert-card"><div><h3>Getting Started with Accelerated Computing in Modern CUDA C++</h3><p>NVIDIA — Certificate of Competency · September 2026</p><a class="credential-link" href="certificates/nvidia-cuda-cpp.pdf" aria-label="View certificate: NVIDIA Modern CUDA C++ (PDF)">View certificate <span aria-hidden="true">↗</span></a></div><span class="cert-year">2026</span></div><div class="cert-card"><div><h3>The Art of Compressing LLMs: Pruning, Distillation, and Quantization Demystified</h3><p>NVIDIA — Certificate of Competency · October 2026</p><a class="credential-link" href="certificates/nvidia-llm-compression.pdf" aria-label="View certificate: NVIDIA LLM Compression (PDF)">View certificate <span aria-hidden="true">↗</span></a></div><span class="cert-year">2026</span></div><div class="cert-card"><div><h3>Introduction to Deploying RAG Pipelines for Production at Scale</h3><p>NVIDIA — October 2026</p></div><span class="cert-year">2026</span></div><div class="cert-card"><div><h3>Modern Data Engineering for AI Systems</h3><p>SDAIA — Certificate of Achievement · October 2026</p><a class="credential-link" href="certificates/sdaia-data-engineering.pdf" aria-label="View certificate: SDAIA Data Engineering (PDF)">View certificate <span aria-hidden="true">↗</span></a></div><span class="cert-year">2026</span></div><div class="cert-card"><div><h3>Space Software Design &amp; Development</h3><p>Saudi Space Agency — Space Academy — Certificate of Successful Completion · October 2026</p><a class="credential-link" href="certificates/saudi-space-agency.pdf" aria-label="View certificate: Saudi Space Agency (PDF)">View certificate <span aria-hidden="true">↗</span></a></div><span class="cert-year">2026</span></div>
-      <div class="cert-card">
-        <div>
-          <h3>AWS AI Practitioner Program</h3>
-          <p>Saudi Digital Academy, delivered in partnership with AWS — AI fundamentals, generative AI, machine learning basics, AWS AI services, and responsible AI practices.</p>
-        </div>
-        <span class="cert-year">2026</span>
-      </div>
-      <div class="cert-card">
-        <div>
-          <h3>Raspberry Pi Training Program</h3>
-          <p>Tuwaiq Academy — hands-on training in Raspberry Pi fundamentals, hardware integration, embedded systems, and automation workflows.</p>
-        </div>
-        <span class="cert-year">2025</span>
-      </div>
+    <div class="cert-filters" role="group" aria-label="Filter certifications" data-i18n-attr="aria-label:certFilter" data-reveal>
+      <button type="button" class="chip-btn is-on" data-filter="all" aria-pressed="true" data-i18n="fAll">All</button>
+      <button type="button" class="chip-btn" data-filter="ai" aria-pressed="false" data-i18n="fAi">AI &amp; LLMs</button>
+      <button type="button" class="chip-btn" data-filter="gpu" aria-pressed="false" data-i18n="fGpu">GPU computing</button>
+      <button type="button" class="chip-btn" data-filter="eng" aria-pressed="false" data-i18n="fEng">Engineering</button>
     </div>
+    <ul class="cert-grid">
+      <li class="cert" data-tags="gpu" data-reveal style="--d:0">
+        <span class="issuer nv">NVIDIA</span>
+        <h3 data-i18n="c1">Fundamentals of Accelerated Computing with CUDA Python</h3>
+        <p class="mono" data-i18n="c1m">Certificate of Competency · Sep 2026</p>
+        <a class="cred" href="certificates/nvidia-cuda-python.pdf" target="_blank" rel="noopener" data-i18n="viewCert">View certificate ↗</a>
+      </li>
+      <li class="cert" data-tags="gpu" data-reveal style="--d:1">
+        <span class="issuer nv">NVIDIA</span>
+        <h3 data-i18n="c2">Getting Started with Accelerated Computing in Modern CUDA C++</h3>
+        <p class="mono" data-i18n="c2m">Certificate of Competency · Sep 2026</p>
+        <a class="cred" href="certificates/nvidia-cuda-cpp.pdf" target="_blank" rel="noopener" data-i18n="viewCert">View certificate ↗</a>
+      </li>
+      <li class="cert" data-tags="ai" data-reveal style="--d:2">
+        <span class="issuer nv">NVIDIA</span>
+        <h3 data-i18n="c3">The Art of Compressing LLMs: Pruning, Distillation, and Quantization</h3>
+        <p class="mono" data-i18n="c3m">Certificate of Competency · Oct 2026</p>
+        <a class="cred" href="certificates/nvidia-llm-compression.pdf" target="_blank" rel="noopener" data-i18n="viewCert">View certificate ↗</a>
+      </li>
+      <li class="cert" data-tags="ai" data-reveal style="--d:3">
+        <span class="issuer nv">NVIDIA</span>
+        <h3 data-i18n="c4">Introduction to Deploying RAG Pipelines for Production at Scale</h3>
+        <p class="mono" data-i18n="c4m">Oct 2026</p>
+      </li>
+      <li class="cert" data-tags="ai eng" data-reveal style="--d:0">
+        <span class="issuer sd">SDAIA</span>
+        <h3 data-i18n="c5">Modern Data Engineering for AI Systems</h3>
+        <p class="mono" data-i18n="c5m">Certificate of Achievement · Oct 2026</p>
+        <a class="cred" href="certificates/sdaia-data-engineering.pdf" target="_blank" rel="noopener" data-i18n="viewCert">View certificate ↗</a>
+      </li>
+      <li class="cert" data-tags="eng" data-reveal style="--d:1">
+        <span class="issuer sp" data-i18n="issSpace">Saudi Space Agency</span>
+        <h3 data-i18n="c6">Space Software Design &amp; Development</h3>
+        <p class="mono" data-i18n="c6m">Space Academy · Oct 2026</p>
+        <a class="cred" href="certificates/saudi-space-agency.pdf" target="_blank" rel="noopener" data-i18n="viewCert">View certificate ↗</a>
+      </li>
+      <li class="cert" data-tags="ai" data-reveal style="--d:2">
+        <span class="issuer aw" data-i18n="issAws">Saudi Digital Academy × AWS</span>
+        <h3 data-i18n="c7">AWS AI Practitioner Program</h3>
+        <p class="mono" data-i18n="c7m">Generative AI, ML basics, responsible AI · 2026</p>
+      </li>
+      <li class="cert" data-tags="eng" data-reveal style="--d:3">
+        <span class="issuer tw" data-i18n="issTuwaiq">Tuwaiq Academy</span>
+        <h3 data-i18n="c8">Raspberry Pi Training Program</h3>
+        <p class="mono" data-i18n="c8m">Embedded systems and automation · 2025</p>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section id="contact">
-  <div class="contact">
-    <div class="wrap">
-      <span class="section-label">Contact</span>
-      <h2>Let’s connect.</h2>
-      <p>Interested in AI, software development and meaningful digital solutions. Email is the fastest way to reach me.</p>
+<!-- ===================== CONTACT ===================== -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact" data-reveal>
+      <div class="contact-glow" aria-hidden="true"></div>
+      <span class="section-label" data-i18n="contactLabel">Contact</span>
+      <h2 data-i18n="contactTitle">Let's build something.</h2>
+      <p class="contact-lead" data-i18n="contactLead">Open to AI and software roles, collaborations, and interesting problems — especially anything Arabic-first. Email is the fastest way to reach me.</p>
 
       <form class="contact-form" action="https://formspree.io/f/mzdnrelw" method="POST">
         <div class="form-row">
-          <div><label for="contact-name">Your name</label><input id="contact-name" type="text" name="name" autocomplete="name" required></div>
-          <div><label for="contact-email">Your email</label><input id="contact-email" type="email" name="email" autocomplete="email" required></div>
+          <div class="field"><label for="contact-name" data-i18n="fName">Your name</label><input id="contact-name" type="text" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="contact-email" data-i18n="fEmail">Your email</label><input id="contact-email" type="email" name="email" autocomplete="email" required></div>
         </div>
-        <label for="contact-message">Your message</label><textarea id="contact-message" name="message" rows="5" required></textarea>
-        <button type="submit" class="form-btn">Send message →</button>
+        <div class="field"><label for="contact-message" data-i18n="fMsg">Your message</label><textarea id="contact-message" name="message" rows="5" required></textarea></div>
+        <button type="submit" class="btn btn-light"><span data-i18n="fSend">Send message</span> <span class="arr" aria-hidden="true">→</span></button>
+        <p class="form-status" role="status" aria-live="polite"></p>
       </form>
 
       <div class="contact-links">
-        <a class="primary" href="mailto:Sara2aljaddou@gmail.com">Sara2aljaddou@gmail.com</a>
-        <a href="tel:+966551366415">+966 55 136 6415</a>
-        <a href="https://www.linkedin.com/in/saraaljaddou" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/sara7kj" target="_blank" rel="noopener">GitHub</a>
+        <span class="email-group"><a class="pill-link primary" href="mailto:Sara2aljaddou@gmail.com">Sara2aljaddou@gmail.com</a><button type="button" class="pill-link copy-email" data-email="Sara2aljaddou@gmail.com" data-i18n="copy">Copy</button></span>
+        <a class="pill-link" href="tel:+966551366415" dir="ltr">+966 55 136 6415</a>
+        <a class="pill-link" href="https://www.linkedin.com/in/saraaljaddou" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="pill-link" href="https://github.com/sara7kj" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </div>
 </section>
-
 </main>
-<footer>
-  <div class="wrap">© 2026 Sara Aljaddou. Built with care.</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span data-i18n="footer">© 2026 Sara Aljaddou. Built with care.</span>
+    <a href="#top" class="to-top" data-i18n="toTop">Back to top ↑</a>
+  </div>
 </footer>
 
 <dialog id="project-preview" aria-labelledby="preview-caption">
-  <button type="button" class="preview-close" autofocus>Close preview</button>
+  <button type="button" class="icon-btn preview-close" aria-label="Close preview" data-i18n-attr="aria-label:closePreview">✕</button>
   <figure><img alt=""><figcaption id="preview-caption"></figcaption></figure>
 </dialog>
 </body>
