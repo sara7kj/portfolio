@@ -719,7 +719,7 @@ html:has(#case-dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 
 /* Official company identity beside the internship entry. */
 .experience-company{display:flex;align-items:center;gap:14px;min-width:0}
-.company-logo{display:grid;place-items:center;flex:none;width:62px;height:62px;border-radius:13px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.company-logo{display:grid;place-items:center;flex:none;width:62px;height:62px;background:transparent;border:0;overflow:visible}
 .company-logo img{width:58px;height:58px;object-fit:contain;display:block}
 .company-info{display:flex;flex-direction:column;gap:2px;min-width:0}
 .company-info .timeline-role{line-height:1.35}
