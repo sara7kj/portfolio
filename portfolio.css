@@ -292,7 +292,7 @@ html[lang="ar"] .section-label { font-family: var(--font-ar); font-size: .9rem; 
 .js [data-reveal].in { opacity: 1; transform: none; }
 
 /* ---------- Project index ---------- */
-.project-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-block-end: 48px; }
+.project-index { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-block-end: 48px; }
 .project-index a {
   position: relative; display: grid; align-content: start; gap: 6px; padding: 20px;
   border: 1px solid var(--line); border-radius: 16px; background: var(--panel);
