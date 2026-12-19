@@ -37,8 +37,8 @@
   d.classList.add('js');
 })();
 </script>
-<link rel="stylesheet" href="portfolio.css?v=2">
-<script defer src="i18n.js?v=2"></script>
+<link rel="stylesheet" href="portfolio.css?v=3">
+<script defer src="i18n.js?v=3"></script>
 <script defer src="portfolio.js?v=2"></script>
 </head>
 <body>
@@ -138,7 +138,8 @@
       <a href="#nexa" data-reveal style="--d:0"><span class="pi-num mono">01</span><strong>NEXA</strong><span data-i18n="idxNexa">Arabic–English search with human approval for sensitive actions</span><small data-i18n="idxNexaMeta">Independent build · Recall@1: 0.38 → 0.92</small></a>
       <a href="#presensee" data-reveal style="--d:1"><span class="pi-num mono">02</span><strong>PresenSee</strong><span data-i18n="idxPres">Face and location verification for trainee attendance</span><small data-i18n="idxPresMeta">Graduation project · Flutter · Live demo</small></a>
       <a href="#psau-assistant" data-reveal style="--d:2"><span class="pi-num mono">03</span><strong data-i18n="idxPsauName">PSAU Student Assistant</strong><span data-i18n="idxPsau">Bilingual university policy assistant</span><small data-i18n="idxPsauMeta">Retrieval contributor · 80 source documents</small></a>
-      <a href="#iec-platform" data-reveal style="--d:3"><span class="pi-num mono">04</span><strong data-i18n="idxIecName">Innovation &amp; Entrepreneurship Club</strong><span data-i18n="idxIec">Mobile-first event and workshop registration</span><small data-i18n="idxIecMeta">Technical lead · Live platform</small></a>
+      <a href="#sdaia-data" data-reveal style="--d:3"><span class="pi-num mono">04</span><strong data-i18n="idxDataName">E-commerce Data Engineering</strong><span data-i18n="idxData">Data quality and sales analytics pipeline</span><small data-i18n="idxDataMeta">SDAIA Academy · 541,909 records</small></a>
+      <a href="#iec-platform" data-reveal style="--d:4"><span class="pi-num mono">05</span><strong data-i18n="idxIecName">Innovation &amp; Entrepreneurship Club</strong><span data-i18n="idxIec">Mobile-first event and workshop registration</span><small data-i18n="idxIecMeta">Technical lead · Live platform</small></a>
     </nav>
 
     <!-- NEXA -->
@@ -312,6 +313,39 @@
       </ul>
       <div class="project-links">
         <a href="https://github.com/HaneenAldossari/psau-chatbot-retrieval" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </article>
+
+    <!-- SDAIA data engineering -->
+    <article class="project" id="sdaia-data" data-reveal>
+      <div class="project-meta">
+        <span class="badge quiet" data-i18n="dataBadge">SDAIA Academy · Course project</span>
+        <span class="gh-meta mono" data-repo="sara7kj/ecommerce-sales-data-quality-pipeline"></span>
+      </div>
+      <div class="project-top">
+        <h3 class="project-title" data-i18n="dataTitle">E-commerce Sales Data Quality &amp; Analytics Pipeline</h3>
+        <span class="project-period mono">2026</span>
+      </div>
+      <p class="project-desc" data-i18n="dataDesc">I built a batch data engineering pipeline during SDAIA Academy's Modern Data Engineering for AI Systems program. Using real retail transactions, I implemented four quality rules to validate completeness, price accuracy and uniqueness, separating trusted data from rejected records before analytics.</p>
+      <div class="pipeline">
+        <div class="stage input"><span class="k" data-i18n="kIn">Input</span><span class="v" data-i18n="dataIn">UCI Online Retail dataset · 541,909 raw transaction records</span></div>
+        <div class="flow" aria-hidden="true"><i></i></div>
+        <div class="stage process"><span class="k" data-i18n="kProc">Process</span><span class="v" data-i18n="dataProc">Apache Spark batch ingestion, data validation and a PASS/FAIL quality gate</span></div>
+        <div class="flow" aria-hidden="true"><i></i></div>
+        <div class="stage output"><span class="k" data-i18n="kOut">Output</span><span class="v" data-i18n="dataOut">Trusted data in Delta Lake, quarantined records with failure reasons, and sales analytics</span></div>
+      </div>
+      <div class="figures">
+        <div class="figure"><span class="fnum mono">541,909</span><span class="flabel" data-i18n="dataF1">Raw transaction records processed</span></div>
+        <div class="figure"><span class="fnum mono">401,564</span><span class="flabel" data-i18n="dataF2">Trusted records passed the quality gate</span></div>
+        <div class="figure"><span class="fnum mono">140,345</span><span class="flabel" data-i18n="dataF3">Failed records quarantined</span></div>
+      </div>
+      <p class="note" data-i18n="dataNote">The pipeline detected 5,268 duplicate records and prepared 392,692 positive sales records for analytics by country, product and month.</p>
+      <ul class="tags" aria-label="Tech stack" data-i18n-attr="aria-label:stackLabel">
+        <li>Python</li><li>PySpark</li><li>Apache Spark</li><li>Delta Lake</li><li>Parquet</li><li>Data Quality</li><li>Pandas</li>
+      </ul>
+      <div class="project-links">
+        <a href="https://github.com/sara7kj/ecommerce-sales-data-quality-pipeline" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://github.com/sara7kj/ecommerce-sales-data-quality-pipeline#workflow--architecture" target="_blank" rel="noopener" data-i18n="dataArch">Pipeline architecture ↗</a>
       </div>
     </article>
 
