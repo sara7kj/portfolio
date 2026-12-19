@@ -716,3 +716,22 @@ html[data-theme="dark"] .issuer.aw { color: #ffb84d; }
 @media(max-width:560px){#case-dialog{width:calc(100% - 18px);max-height:calc(100dvh - 20px);border-radius:16px}.case-dialog-bar{padding:9px 14px}.case-hint{font-size:.8rem}}
 
 html:has(#case-dialog[open]){overflow:hidden;scrollbar-gutter:stable}
+
+/* Official company identity beside the internship entry. */
+.experience-company{display:flex;align-items:center;gap:14px;min-width:0}
+.company-logo{display:grid;place-items:center;flex:none;width:62px;height:62px;border-radius:13px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.company-logo img{width:58px;height:58px;object-fit:contain;display:block}
+.company-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.company-info .timeline-role{line-height:1.35}
+.company-info .timeline-org{font-size:.86rem}
+@media(max-width:560px){.company-logo{width:52px;height:52px;border-radius:10px}.company-logo img{width:48px;height:48px}.company-info .timeline-role{font-size:1rem}.experience-company{gap:10px}}
+
+/* Four balanced contact links, including narrow mobile layouts. */
+.contact .contact-icon-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,2.4vw,20px);max-width:400px;margin:0 auto;align-items:center}
+.contact-icon-link{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;color:#e2def4;text-decoration:none;font-size:.77rem;font-weight:600;white-space:nowrap}
+.contact-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;border:1px solid rgba(255,255,255,.27);background:rgba(255,255,255,.065);color:white;transition:background .2s,border-color .2s,transform .2s}
+.contact-icon svg{width:24px;height:24px}
+.contact-icon-link:hover .contact-icon,.contact-icon-link:focus-visible .contact-icon{background:rgba(255,255,255,.17);border-color:white;transform:translateY(-3px)}
+.contact-icon-link:hover{color:#fff}
+@media(max-width:560px){.contact-icon{width:47px;height:47px;border-radius:13px}.contact-icon svg{width:21px;height:21px}.contact-icon-link{font-size:.7rem;gap:6px}}
+@media(max-width:350px){.contact-icon{width:42px;height:42px}.contact-icon-link{font-size:.62rem}}
