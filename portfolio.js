@@ -400,18 +400,46 @@
 (function(){
   'use strict';
   const $ = id => document.getElementById(id);
-  const openCase = (id) => {
-    const article = $(id);
-    if (!article || !article.matches('.project')) return;
-    const details = article.querySelector('.case-details');
-    if (details) details.open = true;
-    article.classList.add('in');
-    article.querySelectorAll('.pipeline,.metrics,.figures').forEach(el=>el.classList.add('in'));
-  };
-  document.querySelectorAll('.work-card').forEach(link=>link.addEventListener('click',()=>openCase(link.hash.slice(1))));
-  function matchHash(){openCase(location.hash.slice(1));}
-  window.addEventListener('hashchange',matchHash);matchHash();
-  document.querySelectorAll('.case-details').forEach(el=>el.addEventListener('toggle',()=>{if(el.open)el.querySelectorAll('.pipeline,.metrics,.figures').forEach(x=>x.classList.add('in'));}));
+  const dialog=$('case-dialog'), store=$('case-store'), content=$('case-dialog-content');
+  if(dialog && store && content && typeof dialog.showModal==='function'){
+    let active=null, returnFocus=null, fromHistory=false;
+    const restore=()=>{if(active){store.append(active);active=null;}};
+    const openCase=(id,trigger)=>{
+      const article=$(id);
+      if(!article || !article.matches('.project')) return false;
+      if(active===article && dialog.open)return true;
+      restore();active=article;
+      returnFocus=trigger||document.querySelector('.work-card[href="#'+id+'"]');
+      content.append(article);article.classList.add('in');
+      article.querySelectorAll('.pipeline,.metrics,.figures').forEach(el=>el.classList.add('in'));
+      if(!dialog.open)dialog.showModal();
+      dialog.scrollTop=0;dialog.querySelector('.case-close').focus();
+      return true;
+    };
+    document.querySelectorAll('.work-card').forEach(link=>link.addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      if(openCase(link.hash.slice(1),link)){
+        event.preventDefault();
+        if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+      }
+    }));
+    function matchHash(){
+      if(openCase(location.hash.slice(1)))return;
+      if(dialog.open){fromHistory=true;dialog.close();}
+    }
+    window.addEventListener('hashchange',matchHash);
+    window.addEventListener('popstate',matchHash);
+    dialog.querySelector('.case-close').addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+    dialog.addEventListener('close',()=>{
+      const id=active?.id;
+      restore();
+      if(!fromHistory && id && location.hash==='#'+id)history.replaceState(null,'','#projects');
+      fromHistory=false;
+      returnFocus?.focus({preventScroll:true});
+    });
+    matchHash();
+  }
   const L=(en,ar)=>document.documentElement.lang==='ar'?ar:en;
   function render(el,title,detail,kind){
     el.className='lab-result'+(kind?' '+kind:'');
