@@ -163,7 +163,7 @@
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) cycle();
-      else { clearTimeout(timer); }
+      else { typed.textContent = text; demo.classList.remove('searching'); }
     }, { threshold: 0.3 }).observe(demo);
   }
 
@@ -394,4 +394,69 @@
     renderGh();
     if (copyBtn) copyBtn.textContent = t('copy');
   });
+})();
+
+/* Case-study navigation and local-only educational demonstrations. */
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const openCase = (id) => {
+    const article = $(id);
+    if (!article || !article.matches('.project')) return;
+    const details = article.querySelector('.case-details');
+    if (details) details.open = true;
+    article.classList.add('in');
+    article.querySelectorAll('.pipeline,.metrics,.figures').forEach(el=>el.classList.add('in'));
+  };
+  document.querySelectorAll('.work-card').forEach(link=>link.addEventListener('click',()=>openCase(link.hash.slice(1))));
+  function matchHash(){openCase(location.hash.slice(1));}
+  window.addEventListener('hashchange',matchHash);matchHash();
+  document.querySelectorAll('.case-details').forEach(el=>el.addEventListener('toggle',()=>{if(el.open)el.querySelectorAll('.pipeline,.metrics,.figures').forEach(x=>x.classList.add('in'));}));
+  const L=(en,ar)=>document.documentElement.lang==='ar'?ar:en;
+  function render(el,title,detail,kind){
+    el.className='lab-result'+(kind?' '+kind:'');
+    const strong=document.createElement('strong');strong.textContent=title;
+    const desc=document.createElement('span');desc.textContent=detail;
+    el.replaceChildren(strong,desc);
+  }
+  if (!$('lab-validate') || !$('lab-request')) return;
+  let quality=null;
+  function qualityRender(){
+    const el=$('lab-quality-result');
+    if(!quality){render(el,L('Ready to validate','جاهز للتحقق'),L('Edit the sample record or try marking it as a duplicate.','عدّل السجل التجريبي أو حدده كسجل مكرر.'));return;}
+    const issues=[];
+    if(quality.product)issues.push(L('Missing product description','وصف المنتج مفقود'));
+    if(quality.customer)issues.push(L('Missing customer ID','رقم العميل مفقود'));
+    if(quality.price)issues.push(L('Unit price must be greater than zero','سعر الوحدة يجب أن يكون أكبر من صفر'));
+    if(quality.duplicate)issues.push(L('Duplicate record','سجل مكرر'));
+    render(el,issues.length?L('FAIL · Quarantined','مرفوض · معزول'):L('PASS · Trusted record','مقبول · سجل موثوق'),issues.length?issues.join(' · '):L('All four quality checks passed.','تم اجتياز فحوصات الجودة الأربعة.'),issues.length?'fail':'pass');
+  }
+  $('lab-validate').addEventListener('click',()=>{
+    const price=Number($('lab-price').value);
+    quality={product:!$('lab-product').value.trim(),customer:!$('lab-customer').value.trim(),price:!$('lab-price').value.trim()||!Number.isFinite(price)||price<=0,duplicate:$('lab-duplicate').checked};
+    qualityRender();
+  });
+  ['lab-product','lab-customer','lab-price','lab-duplicate'].forEach(id=>$(id).addEventListener('input',()=>{quality=null;qualityRender();}));
+  let state='idle',notice='idle';
+  const messages={
+    idle:['Awaiting request','بانتظار الطلب','No project change has been made.','لم يتم تغيير حالة المشروع.'],
+    pending:['Pending approval','بانتظار الموافقة','Request saved. No project change has occurred. Switch to Director to approve.','تم حفظ الطلب دون تغيير المشروع. اختَر المدير المخوّل للموافقة.'],
+    wrongSubmit:['Request denied','رُفض الطلب','Select Manager to submit the sample request.','اختَر المدير لإرسال الطلب التجريبي.'],
+    noPending:['Execution blocked','التنفيذ محظور','A pending request is required.','يجب وجود طلب قيد المراجعة.'],
+    self:['Execution blocked','التنفيذ محظور','The requester cannot approve their own request. A director is required.','لا يمكن لمقدم الطلب اعتماد طلبه. يلزم مدير مخوّل.'],
+    done:['Approved · Executed','تم الاعتماد والتنفيذ','Project status changed only in this simulation.','تم تغيير حالة المشروع داخل المحاكاة فقط.'],
+    already:['Request already exists','الطلب موجود مسبقًا','Reset the demo before starting a new request.','أعد ضبط المحاكاة قبل بدء طلب جديد.']
+  };
+  function approvalRender(){
+    const m=messages[notice];
+    render($('lab-approval-result'),L(m[0],m[1]),L(m[2],m[3]),notice==='done'?'pass':['wrongSubmit','noPending','self','already'].includes(notice)?'fail':'');
+    $('lab-request-state').className='lab-step'+(state!=='idle'?' done':'');
+    $('lab-approve-state').className='lab-step'+(state==='done'?' done':state==='pending'?' pending':'');
+    $('lab-exec-state').className='lab-step'+(state==='done'?' done':'');
+  }
+  $('lab-request').addEventListener('click',()=>{if(state!=='idle')notice='already';else if($('lab-role').value!=='manager')notice='wrongSubmit';else {state='pending';notice='pending';}approvalRender();});
+  $('lab-approve').addEventListener('click',()=>{if(state!=='pending')notice='noPending';else if($('lab-role').value!=='director')notice='self';else {state='done';notice='done';}approvalRender();});
+  $('lab-reset').addEventListener('click',()=>{state='idle';notice='idle';$('lab-role').value='manager';approvalRender();});
+  document.addEventListener('langchange',()=>{qualityRender();approvalRender();});
+  qualityRender();approvalRender();
 })();
